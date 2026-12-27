@@ -325,6 +325,7 @@
   }
   .g-portfolio a span{font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
   .g-portfolio a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+  #works-links{scroll-margin-top:86px}
 
   /* ---------- lightbox ---------- */
   .lb-open{overflow:hidden}
@@ -676,7 +677,7 @@
           <p class="eyebrow">스톡</p>
           <h2 class="h2" id="works-title">작업한 사진</h2>
         </div>
-        <a class="link-arrow" href="https://www.tooldi.com/creator/channel/MjQ3NDY0" target="_blank" rel="noopener noreferrer">툴디 채널에서 보기 <span aria-hidden="true">→</span></a>
+        <a class="link-arrow" id="works-top-link" href="#works-links">전체 채널 보기 <span aria-hidden="true">↓</span></a>
       </div>
       <p class="section-lead">블로그와 발표 자료에 바로 쓰실 수 있는 상업용 이미지입니다. 각 사이트에서 라이선스를 받을 수 있습니다.</p>
       <p class="works-count" id="works-count">승인된 작품 89점</p>
@@ -1141,7 +1142,7 @@
         <button class="g-more" id="g-more" type="button">더 보기 <span id="g-more-count">12 / 89</span></button>
       </div>
 
-      <div class="g-portfolio" aria-label="사이트별 전체 보기">
+      <div class="g-portfolio" id="works-links" aria-label="사이트별 전체 보기">
         <span class="g-portfolio-label">사이트별 전체 보기</span>
         <a href="https://www.dreamstime.com/" target="_blank" rel="noopener noreferrer">Dreamstime <span>88</span> <span aria-hidden="true">→</span></a>
         <a href="https://www.tooldi.com/creator/channel/MjQ3NDY0" target="_blank" rel="noopener noreferrer">툴디 <span>5</span> <span aria-hidden="true">→</span></a>
@@ -1280,6 +1281,30 @@
     var activeFilter = 'all';
     var shown = STEP;
     var koreanName = { all: '전체', dt: 'Dreamstime', tooldi: '툴디', adobe: 'Adobe Stock' };
+    var topLink = document.getElementById('works-top-link');
+    var topLinkMap = {
+      all: { text: '전체 채널 보기', arrow: '↓', href: '#works-links', blank: false },
+      dt: { text: 'Dreamstime에서 보기', arrow: '→', href: 'https://www.dreamstime.com/', blank: true },
+      tooldi: { text: '툴디 채널에서 보기', arrow: '→', href: 'https://www.tooldi.com/creator/channel/MjQ3NDY0', blank: true },
+      adobe: { text: 'Adobe Stock에서 보기', arrow: '→', href: 'https://stock.adobe.com/contributor/213816004/%ED%99%94%EC%A4%91%20%EA%B9%80', blank: true }
+    };
+    function syncTopLink() {
+      if (!topLink) return;
+      var cfg = topLinkMap[activeFilter] || topLinkMap.all;
+      topLink.setAttribute('href', cfg.href);
+      if (cfg.blank) {
+        topLink.setAttribute('target', '_blank');
+        topLink.setAttribute('rel', 'noopener noreferrer');
+      } else {
+        topLink.removeAttribute('target');
+        topLink.removeAttribute('rel');
+      }
+      topLink.textContent = cfg.text + ' ';
+      var arrow = document.createElement('span');
+      arrow.setAttribute('aria-hidden', 'true');
+      arrow.textContent = cfg.arrow;
+      topLink.appendChild(arrow);
+    }
 
     function matches(card, f) {
       return f === 'all' || (' ' + card.dataset.p + ' ').indexOf(' ' + f + ' ') !== -1;
@@ -1301,6 +1326,7 @@
           ? '승인된 작품 ' + cards.length + '점'
           : koreanName[activeFilter] + ' 승인 작품 ' + list.length + '점';
       }
+      syncTopLink();
     }
     filterBtns.forEach(function (btn) {
       btn.addEventListener('click', function () {
