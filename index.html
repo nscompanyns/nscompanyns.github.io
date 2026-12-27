@@ -262,6 +262,111 @@
   }
   .footer-bottom a:hover{color:var(--ink)}
 
+
+  /* ---------- stock gallery (v3) ---------- */
+  .works{background:var(--bg);padding-bottom:clamp(40px,5vw,64px)}
+  .works-count{margin-top:10px;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+  [hidden]{display:none!important}
+  .wf-bar{margin-top:26px;display:flex;flex-wrap:wrap;gap:8px}
+  .wf-btn{
+    appearance:none;background:transparent;border:1px solid var(--line-strong);border-radius:999px;
+    padding:8px 15px;font-size:14px;font-weight:600;letter-spacing:-.01em;color:var(--muted);
+    cursor:pointer;font-variant-numeric:tabular-nums;
+    transition:background .15s ease,color .15s ease,border-color .15s ease;
+  }
+  .wf-btn span{margin-left:5px;font-weight:500;opacity:.8}
+  .wf-btn:hover{color:var(--ink);border-color:var(--ink)}
+  .wf-btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+  .wf-btn[aria-pressed="true"] span{opacity:.72}
+  .works-note{margin-top:14px;font-size:13.5px;color:var(--muted);line-height:1.6}
+  .gallery-grid{margin-top:22px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 18px}
+  .g-card{
+    display:flex;flex-direction:column;min-width:0;padding:0;border:0;background:none;
+    text-align:left;font:inherit;color:inherit;cursor:pointer;
+  }
+  .g-thumb{
+    position:relative;display:block;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:#E9E6DF;
+    box-shadow:inset 0 0 0 1px rgba(20,20,19,.06);
+  }
+  .g-thumb img{
+    width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;
+    transition:transform .4s cubic-bezier(.2,.7,.2,1);
+  }
+  .g-card:hover .g-thumb img{transform:scale(1.035)}
+  .g-badges{display:flex;flex-wrap:wrap;gap:5px;margin-top:11px}
+  .g-badge{
+    font-size:11px;font-weight:700;letter-spacing:.06em;line-height:1.5;
+    padding:2px 6px;border-radius:4px;border:1px solid var(--line);background:var(--surface);color:var(--muted);
+  }
+  .g-badge[data-p="dt"]{color:#1D4ED8;border-color:#D6DFF7}
+  .g-badge[data-p="tooldi"]{color:#0F766E;border-color:#CFE7E2}
+  .g-badge[data-p="adobe"]{color:#9A3412;border-color:#F0D6C8}
+  .g-title{
+    display:block;margin-top:6px;font-size:15.5px;font-weight:600;line-height:1.42;letter-spacing:-.022em;
+    transition:color .15s ease;
+  }
+  .g-card:hover .g-title{color:var(--accent)}
+  .g-more-row{margin-top:34px;display:flex;flex-direction:column;align-items:center;gap:8px}
+  .g-more{
+    appearance:none;display:inline-flex;align-items:center;gap:9px;background:var(--surface);
+    border:1px solid var(--line-strong);border-radius:12px;padding:13px 26px;
+    font-size:15.5px;font-weight:600;cursor:pointer;transition:border-color .15s ease,transform .15s ease;
+  }
+  .g-more:hover{border-color:var(--ink);transform:translateY(-1px)}
+  .g-more span{font-size:13.5px;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
+  .g-portfolio{
+    margin-top:32px;padding-top:20px;border-top:1px solid var(--line);
+    display:flex;flex-wrap:wrap;align-items:center;gap:9px 24px;font-size:14.5px;color:var(--muted);
+  }
+  .g-portfolio-label{font-size:12.5px;font-weight:700;letter-spacing:.1em;color:var(--muted)}
+  .g-portfolio a{
+    display:inline-flex;align-items:center;gap:5px;font-weight:600;color:var(--ink);
+    border-bottom:1px solid var(--line-strong);padding:2px 0;transition:color .15s ease,border-color .15s ease;
+  }
+  .g-portfolio a span{font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
+  .g-portfolio a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+
+  /* ---------- lightbox ---------- */
+  .lb-open{overflow:hidden}
+  .lightbox{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:16px}
+  .lb-backdrop{position:absolute;inset:0;background:rgba(20,20,19,.82);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+  .lb-panel{
+    position:relative;z-index:1;display:flex;flex-direction:column;
+    width:min(880px,100%);max-height:calc(100vh - 32px);background:var(--surface);
+    border-radius:20px;overflow:hidden;box-shadow:0 40px 90px -24px rgba(0,0,0,.6);
+  }
+  .lb-media{display:flex;align-items:center;justify-content:center;background:#131312;min-height:180px}
+  .lb-media img{display:block;width:auto;height:auto;max-width:100%;max-height:min(68vh,620px);object-fit:contain;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
+  .lb-info{padding:20px 26px 24px;overflow-y:auto}
+  .lb-info .g-badge{font-size:11.5px}
+  .lb-title{margin-top:8px;font-size:20px;font-weight:700;line-height:1.35;letter-spacing:-.03em}
+  .lb-meta{margin-top:6px;font-size:13.5px;color:var(--muted);line-height:1.6;font-variant-numeric:tabular-nums}
+  .lb-links{margin-top:16px;display:flex;flex-wrap:wrap;gap:9px}
+  .lb-link{
+    display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:#fff;
+    padding:11px 18px;border-radius:11px;font-size:14.5px;font-weight:600;letter-spacing:-.01em;
+    transition:background .15s ease,transform .15s ease;
+  }
+  .lb-link:hover{background:#2C2C29;transform:translateY(-1px)}
+  .lb-link.is-alt{background:var(--surface);color:var(--ink);border:1px solid var(--line-strong)}
+  .lb-link.is-alt:hover{border-color:var(--ink);background:var(--bg)}
+  .lb-note{margin-top:12px;font-size:13px;color:var(--muted);line-height:1.6}
+  .lb-close{
+    position:absolute;top:12px;right:12px;z-index:3;width:38px;height:38px;border-radius:50%;
+    border:0;background:rgba(20,20,19,.55);color:#fff;font-size:22px;line-height:1;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;transition:background .15s ease;
+  }
+  .lb-close:hover{background:rgba(20,20,19,.85)}
+  .lb-nav{
+    position:absolute;top:34%;z-index:3;width:40px;height:40px;border-radius:50%;border:0;
+    background:rgba(255,255,255,.9);color:var(--ink);font-size:18px;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.25);
+    transition:background .15s ease;
+  }
+  .lb-nav:hover{background:#fff}
+  .lb-prev{left:12px}
+  .lb-next{right:12px}
+
   /* ---------- responsive ---------- */
   @media (max-width:900px){
     .nav,.header-cta{display:none}
@@ -276,6 +381,8 @@
     .spec + .spec{border-left:0;border-top:1px solid var(--line);padding-left:0}
     .shorts-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 16px}
     .services-grid{grid-template-columns:1fr;gap:36px}
+    .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}
+    .lb-media img{max-height:54vh}
   }
   @media (max-width:600px){
     :root{--pad:20px}
@@ -301,6 +408,29 @@
     .contact-row{grid-template-columns:52px minmax(0,1fr) 20px;padding:18px 4px;column-gap:10px}
     .ch-list a{padding:15px 4px}
     .footer-bottom{margin-top:32px}
+    .works{padding-bottom:36px}
+    .wf-bar{gap:6px}
+    .wf-btn{padding:7px 12px;font-size:13px}
+    .gallery-grid{gap:20px 10px;margin-top:18px}
+    .g-thumb{border-radius:11px}
+    .g-badges{margin-top:8px;gap:4px}
+    .g-badge{font-size:10px;padding:1px 5px}
+    .g-title{font-size:13.5px;margin-top:4px;line-height:1.4}
+    .g-more-row{margin-top:26px}
+    .g-more{padding:12px 22px;font-size:15px}
+    .g-portfolio{margin-top:26px;gap:8px 16px;font-size:13.5px}
+    .lightbox{padding:8px}
+    .lb-panel{max-height:calc(100vh - 16px);border-radius:16px}
+    .lb-media img{max-height:48vh}
+    .lb-info{padding:15px 16px 18px}
+    .lb-title{font-size:17.5px}
+    .lb-meta{font-size:12.5px}
+    .lb-link{padding:9px 14px;font-size:13.5px}
+    .lb-note{font-size:12px}
+    .lb-close{top:8px;right:8px;width:34px;height:34px;font-size:20px}
+    .lb-nav{width:34px;height:34px;font-size:16px;top:30%}
+    .lb-prev{left:6px}
+    .lb-next{right:6px}
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
@@ -322,6 +452,7 @@
       <a href="#about">소개</a>
       <a href="#shorts">쇼츠</a>
       <a href="#products">자료</a>
+      <a href="#works">사진</a>
       <a href="#services">의뢰</a>
       <a href="#channels">채널</a>
     </nav>
@@ -332,6 +463,7 @@
     <a href="#about">소개</a>
     <a href="#shorts">쇼츠</a>
     <a href="#products">자료</a>
+    <a href="#works">사진</a>
     <a href="#services">의뢰</a>
     <a href="#channels">채널</a>
     <a class="m-cta" href="https://soomgo.com/profile/users/19637739" target="_blank" rel="noopener noreferrer">작업 맡기기 →</a>
@@ -522,21 +654,503 @@
           </a>
         </li>
         <li>
-          <div class="item is-soon" aria-label="인프런 강의 1호 오픈 준비 중">
+          <a class="item" href="https://www.inflearn.com/course/10-hangul-hwpx-repor?cid=346459" target="_blank" rel="noopener noreferrer">
             <span class="item-tag">인프런</span>
             <span class="item-main">
               <strong class="item-title">한글(HWPX) 보고서 서식 10종 강의</strong>
-              <span class="item-desc">6섹션 8수업 + 실습 파일. 지금 준비 중입니다.</span>
+              <span class="item-desc">24년 행정 실무자의 1쪽 보고서 끝내기. 6섹션 8수업 + 실습 파일.</span>
             </span>
-            <span class="item-price">준비 중</span>
+            <span class="item-price">오픈</span>
             <span class="item-arrow" aria-hidden="true">→</span>
-          </div>
+          </a>
         </li>
       </ul>
     </div>
   </section>
 
-  <!-- ⑤ 의뢰 & 채널 -->
+  <!-- ⑤ 스톡 갤러리 (v3) -->
+  <section class="section works" id="works" aria-labelledby="works-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">스톡</p>
+          <h2 class="h2" id="works-title">작업한 사진</h2>
+        </div>
+        <a class="link-arrow" href="https://www.tooldi.com/creator/channel/MjQ3NDY0" target="_blank" rel="noopener noreferrer">툴디 채널에서 보기 <span aria-hidden="true">→</span></a>
+      </div>
+      <p class="section-lead">블로그와 발표 자료에 바로 쓰실 수 있는 상업용 이미지입니다. 각 사이트에서 라이선스를 받을 수 있습니다.</p>
+      <p class="works-count" id="works-count">승인된 작품 89점</p>
+
+      <div class="wf-bar" role="group" aria-label="스톡 사이트 필터">
+        <button class="wf-btn" type="button" data-filter="all" aria-pressed="true">전체 <span>89</span></button>
+        <button class="wf-btn" type="button" data-filter="dt" aria-pressed="false">Dreamstime <span>88</span></button>
+        <button class="wf-btn" type="button" data-filter="tooldi" aria-pressed="false">툴디 <span>5</span></button>
+        <button class="wf-btn" type="button" data-filter="adobe" aria-pressed="false">Adobe Stock <span>2</span></button>
+      </div>
+      <p class="works-note">승인이 확인된 작품만 담았습니다. 같은 작품이 여러 스톡 사이트에 승인되면 한 장으로 보여 드립니다.</p>
+
+      <div class="gallery-grid" id="gallery-grid">
+        <button class="g-card" type="button" data-p="dt" data-title="여행 캐리어와 소품 짐싸기" data-thumb="gallery/w01-gp27-01-vintage-travel-bag.webp" data-dt-id="494699277" data-dt-url="https://www.dreamstime.com/open-suitcase-rolled-clothes-straw-hat-camera-bed-image494699277" data-dt-exact="1" aria-label="여행 캐리어와 소품 짐싸기 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w01-gp27-01-vintage-travel-bag.webp" alt="여행 캐리어와 소품 짐싸기" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">여행 캐리어와 소품 짐싸기</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="미니멀 원목 책상 노트북 화분" data-thumb="gallery/w02-gp27-02-window-desk-laptop.webp" data-dt-id="494699307" data-dt-url="https://www.dreamstime.com/ai-generated-photo-minimalist-wooden-desk-laptop-potted-plant-white-mug-near-window-minimalist-wooden-desk-image494699307" data-dt-exact="1" aria-label="미니멀 원목 책상 노트북 화분 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w02-gp27-02-window-desk-laptop.webp" alt="미니멀 원목 책상 노트북 화분" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">미니멀 원목 책상 노트북 화분</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="신선한 봄 채소가 담긴 바구니" data-thumb="gallery/w03-gp27-03-spring-vegetable-basket.webp" data-dt-id="494699326" data-dt-url="https://www.dreamstime.com/ai-generated-photo-fresh-asparagus-radishes-green-peas-arranged-wicker-basket-wooden-table-spring-vegetables-image494699326" data-dt-exact="1" aria-label="신선한 봄 채소가 담긴 바구니 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w03-gp27-03-spring-vegetable-basket.webp" alt="신선한 봄 채소가 담긴 바구니" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">신선한 봄 채소가 담긴 바구니</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="투명 우산과 열린 문" data-thumb="gallery/w04-gp27-04-clear-umbrella-entryway.webp" data-dt-id="494699336" data-dt-url="https://www.dreamstime.com/clear-umbrella-leaning-against-white-wall-near-open-door-ai-generated-photo-plastic-plain-next-to-view-green-foliage-image494699336" data-dt-exact="1" aria-label="투명 우산과 열린 문 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w04-gp27-04-clear-umbrella-entryway.webp" alt="투명 우산과 열린 문" width="560" height="373" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">투명 우산과 열린 문</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="창가에 놓인 빨래 바구니와 인테리어" data-thumb="gallery/w05-gp27-05-linen-basket-closet.webp" data-dt-id="494699350" data-dt-url="https://www.dreamstime.com/ai-generated-photo-woven-wicker-basket-filled-folded-light-colored-clothing-placed-wooden-floor-near-window-image494699350" data-dt-exact="1" aria-label="창가에 놓인 빨래 바구니와 인테리어 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w05-gp27-05-linen-basket-closet.webp" alt="창가에 놓인 빨래 바구니와 인테리어" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">창가에 놓인 빨래 바구니와 인테리어</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="자몽과 로즈메리가 든 핑크 칵테일" data-thumb="gallery/w06-gp27-06-grapefruit-rosemary-mocktail.webp" data-dt-id="494699376" data-dt-url="https://www.dreamstime.com/pink-cocktail-grapefruit-slice-rosemary-stone-table-ai-generated-photo-pink-cocktail-glass-cup-garnished-image494699376" data-dt-exact="1" aria-label="자몽과 로즈메리가 든 핑크 칵테일 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w06-gp27-06-grapefruit-rosemary-mocktail.webp" alt="자몽과 로즈메리가 든 핑크 칵테일" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">자몽과 로즈메리가 든 핑크 칵테일</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="정원 도구와 화분이 있는 나무 테이블" data-thumb="gallery/w07-gp27-07-terracotta-pots-gardening.webp" data-dt-id="494699401" data-dt-url="https://www.dreamstime.com/gardening-tools-stacked-pots-wooden-table-outdoors-ai-generated-photo-clay-flower-garden-trowel-pile-soil-ball-twine-image494699401" data-dt-exact="1" aria-label="정원 도구와 화분이 있는 나무 테이블 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w07-gp27-07-terracotta-pots-gardening.webp" alt="정원 도구와 화분이 있는 나무 테이블" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">정원 도구와 화분이 있는 나무 테이블</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="파스텔 부활절 달걀 바구니" data-thumb="gallery/w08-gp27-08-pastel-easter-eggs-basket.webp" data-dt-id="494699412" data-dt-url="https://www.dreamstime.com/pastel-easter-eggs-wicker-basket-wooden-table-top-view-ai-generated-photo-colored-filled-straw-near-window-image494699412" data-dt-exact="1" aria-label="파스텔 부활절 달걀 바구니 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w08-gp27-08-pastel-easter-eggs-basket.webp" alt="파스텔 부활절 달걀 바구니" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">파스텔 부활절 달걀 바구니</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="유리병 속 분홍색 꽃다발" data-thumb="gallery/w09-gp27-09-pink-ranunculus-glass-vase.webp" data-dt-id="494699423" data-dt-url="https://www.dreamstime.com/bouquet-pink-flowers-glass-vase-wooden-table-ai-generated-photo-arranged-transparent-placed-light-against-plain-wall-image494699423" data-dt-exact="1" aria-label="유리병 속 분홍색 꽃다발 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w09-gp27-09-pink-ranunculus-glass-vase.webp" alt="유리병 속 분홍색 꽃다발" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">유리병 속 분홍색 꽃다발</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="화이트 선물 상자와 초콜릿" data-thumb="gallery/w10-gp27-10-white-gift-box-chocolates.webp" data-dt-id="494699441" data-dt-url="https://www.dreamstime.com/white-gift-box-ribbon-truffles-small-dish-ai-generated-photo-decorated-filled-chocolates-surface-image494699441" data-dt-exact="1" aria-label="화이트 선물 상자와 초콜릿 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w10-gp27-10-white-gift-box-chocolates.webp" alt="화이트 선물 상자와 초콜릿" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">화이트 선물 상자와 초콜릿</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="미니멀 추상 기하학 도형 배경" data-thumb="gallery/w11-261227-cobalt-swiss-geometry-bg.webp" data-dt-id="494699456" data-dt-url="https://www.dreamstime.com/minimalist-abstract-background-blue-red-shapes-ai-generated-square-geometric-including-circles-semicircles-rounded-image494699456" data-dt-exact="1" aria-label="미니멀 추상 기하학 도형 배경 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w11-261227-cobalt-swiss-geometry-bg.webp" alt="미니멀 추상 기하학 도형 배경" width="560" height="560" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">미니멀 추상 기하학 도형 배경</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="파스텔 붓터치 추상 배경" data-thumb="gallery/w12-261227-butter-brush-strokes-bg.webp" data-dt-id="494699467" data-dt-url="https://www.dreamstime.com/pastel-brush-stroke-abstract-background-copy-space-ai-generated-square-colored-strokes-yellow-pink-green-purple-image494699467" data-dt-exact="1" aria-label="파스텔 붓터치 추상 배경 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w12-261227-butter-brush-strokes-bg.webp" alt="파스텔 붓터치 추상 배경" width="560" height="560" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">파스텔 붓터치 추상 배경</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="부드러운 분홍빛 꽃잎 배경" data-thumb="gallery/w13-261227-misty-blossom-bloom-bg.webp" data-dt-id="494699483" data-dt-url="https://www.dreamstime.com/pink-flower-petals-soft-macro-background-blur-ai-generated-square-abstract-blurred-view-gentle-bokeh-light-spots-image494699483" data-dt-exact="1" hidden aria-label="부드러운 분홍빛 꽃잎 배경 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w13-261227-misty-blossom-bloom-bg.webp" alt="부드러운 분홍빛 꽃잎 배경" width="560" height="560" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">부드러운 분홍빛 꽃잎 배경</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="우드 테이블 위 노트와 커피" data-thumb="gallery/w14-gp26-01-linen-notebook-coffee.webp" data-dt-id="494522912" data-dt-url="https://www.dreamstime.com/open-notebook-pen-coffee-cup-wooden-table-image494522912" data-dt-exact="1" hidden aria-label="우드 테이블 위 노트와 커피 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w14-gp26-01-linen-notebook-coffee.webp" alt="우드 테이블 위 노트와 커피" width="560" height="373" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">우드 테이블 위 노트와 커피</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="유리 화병에 꽂힌 핑크 튤립 배경" data-thumb="gallery/w15-gp26-02-blush-tulips-vase.webp" data-dt-id="494523003" data-dt-url="https://www.dreamstime.com/ai-generated-photo-three-pink-tulips-green-leaves-clear-glass-vase-filled-water-standing-light-wooden-image494523003" data-dt-exact="1" hidden aria-label="유리 화병에 꽂힌 핑크 튤립 배경 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w15-gp26-02-blush-tulips-vase.webp" alt="유리 화병에 꽂힌 핑크 튤립 배경" width="560" height="373" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">유리 화병에 꽂힌 핑크 튤립 배경</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="전기차 충전기 콘크리트 벽" data-thumb="gallery/w16-gp26-03-ev-charger-minimal.webp" data-dt-id="494523046" data-dt-url="https://www.dreamstime.com/white-wall-mounted-electric-vehicle-charger-concrete-wall-image494523046" data-dt-exact="1" hidden aria-label="전기차 충전기 콘크리트 벽 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w16-gp26-03-ev-charger-minimal.webp" alt="전기차 충전기 콘크리트 벽" width="560" height="373" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">전기차 충전기 콘크리트 벽</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="미니멀 홈짐 운동 소품 배경" data-thumb="gallery/w17-gp26-04-yoga-mat-dumbbells.webp" data-dt-id="494523088" data-dt-url="https://www.dreamstime.com/minimalist-home-gym-corner-yoga-mat-dumbbells-water-bottle-image494523088" data-dt-exact="1" hidden aria-label="미니멀 홈짐 운동 소품 배경 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w17-gp26-04-yoga-mat-dumbbells.webp" alt="미니멀 홈짐 운동 소품 배경" width="560" height="373" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">미니멀 홈짐 운동 소품 배경</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="초록색 리본이 달린 베이지색 선물 상자" data-thumb="gallery/w18-gp26-05-linen-giftbox-sage.webp" data-dt-id="494523132" data-dt-url="https://www.dreamstime.com/beige-gift-box-green-ribbon-neutral-stone-surface-image494523132" data-dt-exact="1" hidden aria-label="초록색 리본이 달린 베이지색 선물 상자 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w18-gp26-05-linen-giftbox-sage.webp" alt="초록색 리본이 달린 베이지색 선물 상자" width="560" height="373" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">초록색 리본이 달린 베이지색 선물 상자</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="유리 빛 그림자 추상 배경" data-thumb="gallery/w19-261226-fluted-aqua-bg.webp" data-dt-id="494523172" data-dt-url="https://www.dreamstime.com/light-shadow-fluted-glass-abstract-background-image494523172" data-dt-exact="1" hidden aria-label="유리 빛 그림자 추상 배경 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w19-261226-fluted-aqua-bg.webp" alt="유리 빛 그림자 추상 배경" width="560" height="560" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">유리 빛 그림자 추상 배경</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="그린 베이지 종이 컷팅 물결 추상 배경" data-thumb="gallery/w20-261226-celery-paper-wave.webp" data-dt-id="494523270" data-dt-url="https://www.dreamstime.com/green-beige-paper-cut-waves-abstract-background-image494523270" data-dt-exact="1" hidden aria-label="그린 베이지 종이 컷팅 물결 추상 배경 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w20-261226-celery-paper-wave.webp" alt="그린 베이지 종이 컷팅 물결 추상 배경" width="560" height="560" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">그린 베이지 종이 컷팅 물결 추상 배경</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="부드러운 핑크빛 꽃잎 추상 배경" data-thumb="gallery/w21-261226-petal-whimsy-bg.webp" data-dt-id="494523301" data-dt-url="https://www.dreamstime.com/soft-pink-flower-petals-floating-abstract-background-image494523301" data-dt-exact="1" hidden aria-label="부드러운 핑크빛 꽃잎 추상 배경 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w21-261226-petal-whimsy-bg.webp" alt="부드러운 핑크빛 꽃잎 추상 배경" width="560" height="560" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">부드러운 핑크빛 꽃잎 추상 배경</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="아늑한 침실 인테리어 침대와 창가" data-thumb="gallery/w22-cozy-linen-bedroom.webp" data-dt-id="494523321" data-dt-url="https://www.dreamstime.com/bright-cozy-bedroom-interior-bed-small-table-image494523321" data-dt-exact="1" hidden aria-label="아늑한 침실 인테리어 침대와 창가 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w22-cozy-linen-bedroom.webp" alt="아늑한 침실 인테리어 침대와 창가" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">아늑한 침실 인테리어 침대와 창가</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="들판의 피크닉 바구니와 꽃" data-thumb="gallery/w23-spring-picnic-basket.webp" data-dt-id="494523342" data-dt-url="https://www.dreamstime.com/wicker-picnic-basket-flowers-cloth-green-grass-ai-generated-photo-adorned-small-bouquet-white-daisies-checkered-image494523342" data-dt-exact="1" hidden aria-label="들판의 피크닉 바구니와 꽃 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w23-spring-picnic-basket.webp" alt="들판의 피크닉 바구니와 꽃" width="480" height="270" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">들판의 피크닉 바구니와 꽃</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="모던한 회의실 인테리어" data-thumb="gallery/w24-whiteboard-meeting-room.webp" data-dt-id="494523363" data-dt-url="https://www.dreamstime.com/modern-minimalist-meeting-room-wooden-table-chairs-ai-generated-photo-bright-featuring-long-surrounded-large-image494523363" data-dt-exact="1" hidden aria-label="모던한 회의실 인테리어 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w24-whiteboard-meeting-room.webp" alt="모던한 회의실 인테리어" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">모던한 회의실 인테리어</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="수채화 노란 미모사 꽃 가지 배경" data-thumb="gallery/w25-mimosa-womens-day-wash.webp" data-dt-id="494523387" data-dt-url="https://www.dreamstime.com/watercolor-mimosa-flower-branch-beige-paper-copy-space-ai-generated-yellow-green-leaves-light-background-texture-image494523387" data-dt-exact="1" hidden aria-label="수채화 노란 미모사 꽃 가지 배경 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w25-mimosa-womens-day-wash.webp" alt="수채화 노란 미모사 꽃 가지 배경" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">수채화 노란 미모사 꽃 가지 배경</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="수채화 진달래 가지 배경" data-thumb="gallery/w26-azalea-korean-spring-wash.webp" data-dt-id="494523409" data-dt-url="https://www.dreamstime.com/" data-dt-exact="0" hidden aria-label="수채화 진달래 가지 배경 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w26-azalea-korean-spring-wash.webp" alt="수채화 진달래 가지 배경" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">수채화 진달래 가지 배경</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="하트 라떼와 쿠키, 발렌타인 카페" data-thumb="gallery/w27-valentine-cafe-cups.webp" data-dt-id="494341795" data-dt-url="https://www.dreamstime.com/two-cups-heart-latte-art-cookie-wooden-cafe-table-ai-generated-photo-rustic-ceramic-shaped-butter-saucer-warm-image494341795" data-dt-exact="1" hidden aria-label="하트 라떼와 쿠키, 발렌타인 카페 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w27-valentine-cafe-cups.webp" alt="하트 라떼와 쿠키, 발렌타인 카페" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">하트 라떼와 쿠키, 발렌타인 카페</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="창가 유리 화병의 노란 수선화" data-thumb="gallery/w28-spring-daffodil-vase.webp" data-dt-id="494341844" data-dt-url="https://www.dreamstime.com/yellow-daffodils-glass-vase-wooden-table-bright-spring-window-ai-generated-photo-bouquet-clear-light-image494341844" data-dt-exact="1" hidden aria-label="창가 유리 화병의 노란 수선화 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w28-spring-daffodil-vase.webp" alt="창가 유리 화병의 노란 수선화" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">창가 유리 화병의 노란 수선화</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="아침 햇살 드는 빈 교실 책상" data-thumb="gallery/w29-empty-classroom-morning.webp" data-dt-id="494341887" data-dt-url="https://www.dreamstime.com/ai-generated-photo-empty-sunlit-classroom-rows-wooden-desks-chairs-blank-green-chalkboard-morning-light-image494341887" data-dt-exact="1" hidden aria-label="아침 햇살 드는 빈 교실 책상 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w29-empty-classroom-morning.webp" alt="아침 햇살 드는 빈 교실 책상" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">아침 햇살 드는 빈 교실 책상</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="나무 벤치 위 졸업 꽃다발" data-thumb="gallery/w30-graduation-bouquet-bench.webp" data-dt-id="494341914" data-dt-url="https://www.dreamstime.com/ai-generated-photo-fresh-spring-flower-bouquet-pale-yellow-freesia-white-ranunculus-eucalyptus-wrapped-kraft-paper-image494341914" data-dt-exact="1" hidden aria-label="나무 벤치 위 졸업 꽃다발 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w30-graduation-bouquet-bench.webp" alt="나무 벤치 위 졸업 꽃다발" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">나무 벤치 위 졸업 꽃다발</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="동전 유리병과 새싹 화분" data-thumb="gallery/w31-savings-jar-seedling.webp" data-dt-id="494341942" data-dt-url="https://www.dreamstime.com/glass-jar-coins-green-seedling-terracotta-pot-desk-ai-generated-photo-clear-filled-next-to-small-sprouting-image494341942" data-dt-exact="1" hidden aria-label="동전 유리병과 새싹 화분 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w31-savings-jar-seedling.webp" alt="동전 유리병과 새싹 화분" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">동전 유리병과 새싹 화분</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="핑크 목련 수채 봄 배경" data-thumb="gallery/w32-magnolia-spring-wash-bg.webp" data-dt-id="494341968" data-dt-url="https://www.dreamstime.com/ai-generated-watercolor-soft-blush-pink-magnolia-blossoms-simple-branch-upper-right-corner-warm-ivory-wash-image494341968" data-dt-exact="1" hidden aria-label="핑크 목련 수채 봄 배경 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w32-magnolia-spring-wash-bg.webp" alt="핑크 목련 수채 봄 배경" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">핑크 목련 수채 봄 배경</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="수채화 개나리 봄 배경" data-thumb="gallery/w33-forsythia-spring-wash-bg.webp" data-dt-id="494341996" data-dt-url="https://www.dreamstime.com/yellow-forsythia-blossom-watercolor-spring-background-copy-space-image494341996" data-dt-exact="1" hidden aria-label="수채화 개나리 봄 배경 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w33-forsythia-spring-wash-bg.webp" alt="수채화 개나리 봄 배경" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">수채화 개나리 봄 배경</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="테라코타 아치와 세이지 추상 배경" data-thumb="gallery/w34-earthen-arch-abstract-bg.webp" data-dt-id="494342012" data-dt-url="https://www.dreamstime.com/earthen-terracotta-arch-sage-shapes-abstract-minimal-background-image494342012" data-dt-exact="1" hidden aria-label="테라코타 아치와 세이지 추상 배경 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w34-earthen-arch-abstract-bg.webp" alt="테라코타 아치와 세이지 추상 배경" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">테라코타 아치와 세이지 추상 배경</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="모던 보태니컬 유칼립투스 화병 배경" data-thumb="gallery/w35-modern-botanical-flat-bg.webp" data-dt-id="494342037" data-dt-url="https://www.dreamstime.com/modern-flat-botanical-vase-eucalyptus-leaves-earthen-background-image494342037" data-dt-exact="1" hidden aria-label="모던 보태니컬 유칼립투스 화병 배경 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w35-modern-botanical-flat-bg.webp" alt="모던 보태니컬 유칼립투스 화병 배경" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">모던 보태니컬 유칼립투스 화병 배경</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="플랫 하트 두 개 발렌타인 배경" data-thumb="gallery/w36-valentine-heart-graphic-bg.webp" data-dt-id="494342061" data-dt-url="https://www.dreamstime.com/two-modern-flat-hearts-dusty-rose-terracotta-valentine-background-image494342061" data-dt-exact="1" hidden aria-label="플랫 하트 두 개 발렌타인 배경 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w36-valentine-heart-graphic-bg.webp" alt="플랫 하트 두 개 발렌타인 배경" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">플랫 하트 두 개 발렌타인 배경</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="라일락 수채 번짐 배경" data-thumb="gallery/w37-251225-lilac-wash-bg.webp" data-dt-id="494342088" data-dt-url="https://www.dreamstime.com/soft-lilac-lavender-watercolor-wash-abstract-background-paper-texture-image494342088" data-dt-exact="1" hidden aria-label="라일락 수채 번짐 배경 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w37-251225-lilac-wash-bg.webp" alt="라일락 수채 번짐 배경" width="560" height="560" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">라일락 수채 번짐 배경</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="버터 옐로 깅엄 체크 배경" data-thumb="gallery/w38-251225-gingham-picnic-bg.webp" data-dt-id="494342112" data-dt-url="https://www.dreamstime.com/butter-yellow-gingham-check-pattern-linen-fabric-texture-background-ai-generated-square-abstract-soft-cream-white-image494342112" data-dt-exact="1" hidden aria-label="버터 옐로 깅엄 체크 배경 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w38-251225-gingham-picnic-bg.webp" alt="버터 옐로 깅엄 체크 배경" width="560" height="560" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">버터 옐로 깅엄 체크 배경</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="크림 청키 니트 질감 배경" data-thumb="gallery/w39-251225-chunky-knit-bg.webp" data-dt-id="494342135" data-dt-url="https://www.dreamstime.com/cream-chunky-knit-wool-blanket-texture-cozy-winter-background-ai-generated-square-abstract-close-up-oatmeal-soft-image494342135" data-dt-exact="1" hidden aria-label="크림 청키 니트 질감 배경 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w39-251225-chunky-knit-bg.webp" alt="크림 청키 니트 질감 배경" width="440" height="440" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">크림 청키 니트 질감 배경</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="파스텔 튤립 수채화 배경" data-thumb="gallery/w40-pastel-bloom-wash-bg.webp" data-dt-id="494342158" data-dt-url="https://www.dreamstime.com/pastel-pink-yellow-tulips-soft-spring-watercolor-wash-ai-generated-tulip-blooms-blush-coral-pale-lavender-rising-image494342158" data-dt-exact="1" hidden aria-label="파스텔 튤립 수채화 배경 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w40-pastel-bloom-wash-bg.webp" alt="파스텔 튤립 수채화 배경" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">파스텔 튤립 수채화 배경</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="오크 책상 위의 미니멀 노트와 커피" data-thumb="gallery/w41-gp01-minimal-office-desk.webp" data-dt-id="494414477" data-dt-url="https://www.dreamstime.com/ai-generated-photo-open-blank-notebook-ceramic-mug-coffee-small-green-potted-plant-silver-pen-arranged-neatly-light-image494414477" data-dt-exact="1" hidden aria-label="오크 책상 위의 미니멀 노트와 커피 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w41-gp01-minimal-office-desk.webp" alt="오크 책상 위의 미니멀 노트와 커피" width="560" height="420" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">오크 책상 위의 미니멀 노트와 커피</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="유리병에서 자라는 싱그러운 새싹" data-thumb="gallery/w42-gp02-esg-glass-jar-sprout.webp" data-dt-id="494414510" data-dt-url="https://www.dreamstime.com/ai-generated-photo-young-green-sprout-growing-soil-inside-clear-glass-jar-rustic-wooden-table-soft-sunlight-image494414510" data-dt-exact="1" hidden aria-label="유리병에서 자라는 싱그러운 새싹 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w42-gp02-esg-glass-jar-sprout.webp" alt="유리병에서 자라는 싱그러운 새싹" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">유리병에서 자라는 싱그러운 새싹</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="창가 햇살 아래 홈카페 아이스 라떼" data-thumb="gallery/w43-gp03-iced-latte-travertine.webp" data-dt-id="494414553" data-dt-url="https://www.dreamstime.com/ai-generated-photo-refreshing-iced-coffee-latte-clear-glass-resting-textured-travertine-coaster-window-shadows-image494414553" data-dt-exact="1" hidden aria-label="창가 햇살 아래 홈카페 아이스 라떼 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w43-gp03-iced-latte-travertine.webp" alt="창가 햇살 아래 홈카페 아이스 라떼" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">창가 햇살 아래 홈카페 아이스 라떼</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="베이지 인테리어 거실 암체어와 원목 테이블" data-thumb="gallery/w44-gp04-minimal-living-room.webp" data-dt-id="494414591" data-dt-url="https://www.dreamstime.com/ai-generated-photo-minimalist-living-room-interior-featuring-comfortable-beige-linen-armchair-small-round-oak-wood-table-image494414591" data-dt-exact="1" hidden aria-label="베이지 인테리어 거실 암체어와 원목 테이블 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w44-gp04-minimal-living-room.webp" alt="베이지 인테리어 거실 암체어와 원목 테이블" width="560" height="420" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">베이지 인테리어 거실 암체어와 원목 테이블</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="햇살 가득한 공원 길을 걷는 시니어 부부" data-thumb="gallery/w45-gp05-senior-couple-park-trail.webp" data-dt-id="494414629" data-dt-url="https://www.dreamstime.com/ai-generated-photo-elderly-couple-walking-away-dirt-path-sunlit-park-golden-hour-ample-negative-image494414629" data-dt-exact="1" hidden aria-label="햇살 가득한 공원 길을 걷는 시니어 부부 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w45-gp05-senior-couple-park-trail.webp" alt="햇살 가득한 공원 길을 걷는 시니어 부부" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">햇살 가득한 공원 길을 걷는 시니어 부부</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="맑은 하늘과 분홍색 벚꽃 가지 여백 배경" data-thumb="gallery/w46-gp06-cherry-blossom-blue-sky.webp" data-dt-id="494414678" data-dt-url="https://www.dreamstime.com/ai-generated-photo-delicate-pink-cherry-blossom-branches-blooming-upper-left-corner-against-bright-clear-blue-sky-image494414678" data-dt-exact="1" hidden aria-label="맑은 하늘과 분홍색 벚꽃 가지 여백 배경 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w46-gp06-cherry-blossom-blue-sky.webp" alt="맑은 하늘과 분홍색 벚꽃 가지 여백 배경" width="560" height="373" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">맑은 하늘과 분홍색 벚꽃 가지 여백 배경</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="모래시계와 다육식물이 있는 콘크리트 책상" data-thumb="gallery/w47-gp07-hourglass-succulent-desk.webp" data-dt-id="494414743" data-dt-url="https://www.dreamstime.com/ai-generated-photo-clear-glass-hourglass-white-sand-small-succulent-terracotta-pot-resting-gray-concrete-desk-image494414743" data-dt-exact="1" hidden aria-label="모래시계와 다육식물이 있는 콘크리트 책상 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w47-gp07-hourglass-succulent-desk.webp" alt="모래시계와 다육식물이 있는 콘크리트 책상" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">모래시계와 다육식물이 있는 콘크리트 책상</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="창가 오크 테이블 위 따뜻한 캐모마일 차" data-thumb="gallery/w48-gp08-chamomile-herbal-tea.webp" data-dt-id="494414789" data-dt-url="https://www.dreamstime.com/ai-generated-photo-clear-glass-mug-filled-warm-chamomile-herbal-tea-steam-rising-accompanied-dried-lemon-slice-image494414789" data-dt-exact="1" hidden aria-label="창가 오크 테이블 위 따뜻한 캐모마일 차 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w48-gp08-chamomile-herbal-tea.webp" alt="창가 오크 테이블 위 따뜻한 캐모마일 차" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">창가 오크 테이블 위 따뜻한 캐모마일 차</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="햇살과 그림자가 있는 화이트 대리석 배경" data-thumb="gallery/w49-gp09-white-marble-sunlight.webp" data-dt-id="494414867" data-dt-url="https://www.dreamstime.com/ai-generated-photo-matte-white-marble-surface-featuring-delicate-gray-veins-warm-sunlight-casting-striped-blind-shadows-image494414867" data-dt-exact="1" hidden aria-label="햇살과 그림자가 있는 화이트 대리석 배경 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w49-gp09-white-marble-sunlight.webp" alt="햇살과 그림자가 있는 화이트 대리석 배경" width="560" height="420" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">햇살과 그림자가 있는 화이트 대리석 배경</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="트래버틴 위 화이트 크림 스미어와 물방울" data-thumb="gallery/w50-gp10-cosmetic-cream-droplets.webp" data-dt-id="494414881" data-dt-url="https://www.dreamstime.com/ai-generated-photo-white-cosmetic-cream-smear-several-clear-water-droplets-resting-light-beige-travertine-stone-image494414881" data-dt-exact="1" hidden aria-label="트래버틴 위 화이트 크림 스미어와 물방울 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w50-gp10-cosmetic-cream-droplets.webp" alt="트래버틴 위 화이트 크림 스미어와 물방울" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">트래버틴 위 화이트 크림 스미어와 물방울</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="설날 복주머니와 송편, 대추 곶감" data-thumb="gallery/w51-seollal-lucky-pouch.webp" data-dt-id="494146402" data-dt-url="https://www.dreamstime.com/red-silk-korean-lucky-pouch-rice-cakes-wooden-table-seollal-image494146402" data-dt-exact="1" hidden aria-label="설날 복주머니와 송편, 대추 곶감 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w51-seollal-lucky-pouch.webp" alt="설날 복주머니와 송편, 대추 곶감" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">설날 복주머니와 송편, 대추 곶감</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="세금 예산 서류와 계산기 책상" data-thumb="gallery/w52-tax-budget-calculator-desk.webp" data-dt-id="494146432" data-dt-url="https://www.dreamstime.com/blank-paperwork-calculator-glasses-coffee-oak-desk-image494146432" data-dt-exact="1" hidden aria-label="세금 예산 서류와 계산기 책상 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w52-tax-budget-calculator-desk.webp" alt="세금 예산 서류와 계산기 책상" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">세금 예산 서류와 계산기 책상</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="접은 타월과 배스솔트, 유칼립투스" data-thumb="gallery/w53-spa-wellness-stilllife.webp" data-dt-id="494146472" data-dt-url="https://www.dreamstime.com/spa-still-life-folded-towel-bath-salt-eucalyptus-sprig-image494146472" data-dt-exact="1" hidden aria-label="접은 타월과 배스솔트, 유칼립투스 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w53-spa-wellness-stilllife.webp" alt="접은 타월과 배스솔트, 유칼립투스" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">접은 타월과 배스솔트, 유칼립투스</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="부클레 암체어와 햇살 인테리어" data-thumb="gallery/w54-neutral-boucle-interior.webp" data-dt-id="494146526" data-dt-url="https://www.dreamstime.com/cream-boucle-armchair-sunlit-corner-pampas-grass-vase-image494146526" data-dt-exact="1" hidden aria-label="부클레 암체어와 햇살 인테리어 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w54-neutral-boucle-interior.webp" alt="부클레 암체어와 햇살 인테리어" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">부클레 암체어와 햇살 인테리어</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="전통 다기와 따뜻한 차 한 잔" data-thumb="gallery/w55-korean-tea-ceramic-tray.webp" data-dt-id="494146552" data-dt-url="https://www.dreamstime.com/traditional-korean-ceramic-teapot-tea-cup-wooden-tray-image494146552" data-dt-exact="1" hidden aria-label="전통 다기와 따뜻한 차 한 잔 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w55-korean-tea-ceramic-tray.webp" alt="전통 다기와 따뜻한 차 한 잔" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">전통 다기와 따뜻한 차 한 잔</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="트래버틴 석재 질감" data-thumb="gallery/w56-travertine-stone-texture.webp" data-dt-id="494146622" data-dt-url="https://www.dreamstime.com/beige-travertine-stone-surface-texture-natural-pores-ai-generated-macro-photo-warm-slab-tiny-soft-veining-fine-matte-image494146622" data-dt-exact="1" hidden aria-label="트래버틴 석재 질감 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w56-travertine-stone-texture.webp" alt="트래버틴 석재 질감" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">트래버틴 석재 질감</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="다크 월넛 원목 질감" data-thumb="gallery/w57-walnut-wood-grain.webp" data-dt-id="494146638" data-dt-url="https://www.dreamstime.com/dark-walnut-wood-grain-texture-matte-oil-finish-ai-generated-macro-photo-surface-flowing-linear-natural-warm-soft-image494146638" data-dt-exact="1" hidden aria-label="다크 월넛 원목 질감 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w57-walnut-wood-grain.webp" alt="다크 월넛 원목 질감" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">다크 월넛 원목 질감</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="테라코타 아치 릴리프 질감" data-thumb="gallery/w58-terracotta-relief-texture.webp" data-dt-id="494146655" data-dt-url="https://www.dreamstime.com/hand-carved-terracotta-clay-relief-repeating-arch-pattern-ai-generated-macro-photo-arched-fan-matte-earthen-texture-image494146655" data-dt-exact="1" hidden aria-label="테라코타 아치 릴리프 질감 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w58-terracotta-relief-texture.webp" alt="테라코타 아치 릴리프 질감" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">테라코타 아치 릴리프 질감</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="라탄 케 위빙 질감" data-thumb="gallery/w59-woven-rattan-texture.webp" data-dt-id="494146668" data-dt-url="https://www.dreamstime.com/woven-natural-rattan-cane-webbing-texture-warm-honey-tone-ai-generated-macro-photo-tightly-tones-soft-directional-light-image494146668" data-dt-exact="1" hidden aria-label="라탄 케 위빙 질감 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w59-woven-rattan-texture.webp" alt="라탄 케 위빙 질감" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">라탄 케 위빙 질감</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="흑칠 옻칠과 금박" data-thumb="gallery/w60-gold-leaf-lacquer-texture.webp" data-dt-id="494146706" data-dt-url="https://www.dreamstime.com/black-korean-lacquer-surface-scattered-gold-leaf-flakes-ai-generated-macro-photo-traditional-inlaid-thin-glossy-dark-image494146706" data-dt-exact="1" hidden aria-label="흑칠 옻칠과 금박 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w60-gold-leaf-lacquer-texture.webp" alt="흑칠 옻칠과 금박" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">흑칠 옻칠과 금박</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="매화 가지 그림자 한지 배경" data-thumb="gallery/w61-251224-plum-shadow-bg.webp" data-dt-id="494146715" data-dt-url="https://www.dreamstime.com/plum-blossom-branch-shadow-ivory-hanji-paper-background-ai-generated-square-soft-shadows-cast-warm-wall-morning-image494146715" data-dt-exact="1" hidden aria-label="매화 가지 그림자 한지 배경 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w61-251224-plum-shadow-bg.webp" alt="매화 가지 그림자 한지 배경" width="560" height="560" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">매화 가지 그림자 한지 배경</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="전통 매듭 노리개 명주 배경" data-thumb="gallery/w62-251224-maedeup-knot-bg.webp" data-dt-id="494146726" data-dt-url="https://www.dreamstime.com/" data-dt-exact="0" hidden aria-label="전통 매듭 노리개 명주 배경 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w62-251224-maedeup-knot-bg.webp" alt="전통 매듭 노리개 명주 배경" width="560" height="560" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">전통 매듭 노리개 명주 배경</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="한지 수마블링 세이지 물결 배경" data-thumb="gallery/w63-251224-hanji-marbling-bg.webp" data-dt-id="494146738" data-dt-url="https://www.dreamstime.com/" data-dt-exact="0" hidden aria-label="한지 수마블링 세이지 물결 배경 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w63-251224-hanji-marbling-bg.webp" alt="한지 수마블링 세이지 물결 배경" width="560" height="560" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">한지 수마블링 세이지 물결 배경</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="붉은 리본 편지와 초콜릿 발렌타인" data-thumb="gallery/w64-valentine-letter-flatlay.webp" data-dt-id="493955700" data-dt-url="https://www.dreamstime.com/blank-letter-red-ribbon-chocolate-truffles-valentine-flat-lay-ai-generated-photo-cream-tied-satin-sealed-wax-seal-image493955700" data-dt-exact="1" hidden aria-label="붉은 리본 편지와 초콜릿 발렌타인 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w64-valentine-letter-flatlay.webp" alt="붉은 리본 편지와 초콜릿 발렌타인" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">붉은 리본 편지와 초콜릿 발렌타인</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="학사모와 졸업장, 흰 꽃다발" data-thumb="gallery/w65-graduation-cap-diploma.webp" data-dt-id="493955737" data-dt-url="https://www.dreamstime.com/ai-generated-photo-black-graduation-mortarboard-cap-gold-tassel-rolled-blank-diploma-burgundy-ribbon-white-peonies-image493955737" data-dt-exact="1" hidden aria-label="학사모와 졸업장, 흰 꽃다발 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w65-graduation-cap-diploma.webp" alt="학사모와 졸업장, 흰 꽃다발" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">학사모와 졸업장, 흰 꽃다발</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="사업계획서 서류와 만년필 책상" data-thumb="gallery/w66-business-plan-desk.webp" data-dt-id="493955774" data-dt-url="https://www.dreamstime.com/ai-generated-photo-blank-report-paper-sheets-fountain-pen-reading-glasses-coffee-cup-green-plant-laptop-wooden-desk-image493955774" data-dt-exact="1" hidden aria-label="사업계획서 서류와 만년필 책상 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w66-business-plan-desk.webp" alt="사업계획서 서류와 만년필 책상" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">사업계획서 서류와 만년필 책상</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="눈 녹는 숲의 봄맞이 설강화" data-thumb="gallery/w67-snowdrop-spring-thaw.webp" data-dt-id="493955820" data-dt-url="https://www.dreamstime.com/ai-generated-photo-white-snowdrop-flowers-blooming-thin-melting-snow-mossy-forest-floor-soft-golden-morning-image493955820" data-dt-exact="1" hidden aria-label="눈 녹는 숲의 봄맞이 설강화 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w67-snowdrop-spring-thaw.webp" alt="눈 녹는 숲의 봄맞이 설강화" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">눈 녹는 숲의 봄맞이 설강화</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="새학기 민트 백팩과 학용품" data-thumb="gallery/w68-new-semester-stationery.webp" data-dt-id="493955845" data-dt-url="https://www.dreamstime.com/mint-backpack-notebooks-stationery-flat-lay-wooden-desk-ai-generated-photo-mint-pastel-backpack-blank-notebooks-image493955845" data-dt-exact="1" hidden aria-label="새학기 민트 백팩과 학용품 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w68-new-semester-stationery.webp" alt="새학기 민트 백팩과 학용품" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">새학기 민트 백팩과 학용품</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="크러시드 오트 린넨 질감" data-thumb="gallery/w69-crushed-linen-texture.webp" data-dt-id="493955891" data-dt-url="https://www.dreamstime.com/ai-generated-abstract-background-texture-matte-crushed-oat-beige-linen-layered-over-handmade-paper-woven-fibers-soft-folds-image493955891" data-dt-exact="1" hidden aria-label="크러시드 오트 린넨 질감 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w69-crushed-linen-texture.webp" alt="크러시드 오트 린넨 질감" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">크러시드 오트 린넨 질감</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="찢긴 한지 콜라주 어스 컬러" data-thumb="gallery/w70-torn-paper-collage-bg.webp" data-dt-id="493955945" data-dt-url="https://www.dreamstime.com/torn-paper-collage-terracotta-sage-dusty-blue-earthy-colors-ai-generated-abstract-collage-background-layered-torn-image493955945" data-dt-exact="1" hidden aria-label="찢긴 한지 콜라주 어스 컬러 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w70-torn-paper-collage-bg.webp" alt="찢긴 한지 콜라주 어스 컬러" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">찢긴 한지 콜라주 어스 컬러</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="레드 새틴 리본·하트 보케" data-thumb="gallery/w71-valentine-ribbon-hearts.webp" data-dt-id="493956059" data-dt-url="https://www.dreamstime.com/red-satin-ribbon-hearts-burgundy-bokeh-valentine-background-ai-generated-flowing-blush-ribbons-small-glossy-image493956059" data-dt-exact="1" hidden aria-label="레드 새틴 리본·하트 보케 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w71-valentine-ribbon-hearts.webp" alt="레드 새틴 리본·하트 보케" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">레드 새틴 리본·하트 보케</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="봄비 창유리와 그린 보케" data-thumb="gallery/w72-spring-rain-window-bg.webp" data-dt-id="493956112" data-dt-url="https://www.dreamstime.com/ai-generated-soft-pastel-raindrops-window-glass-blurred-fresh-green-leaves-peach-sunrise-bokeh-beyond-calm-spring-image493956112" data-dt-exact="1" hidden aria-label="봄비 창유리와 그린 보케 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w72-spring-rain-window-bg.webp" alt="봄비 창유리와 그린 보케" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">봄비 창유리와 그린 보케</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="반짝이는 하트 보케 핑크 배경" data-thumb="gallery/w73-251223-heart-bokeh-bg.webp" data-dt-id="493956148" data-dt-url="https://www.dreamstime.com/soft-pink-red-heart-bokeh-glowing-abstract-valentine-background-ai-generated-square-focus-hearts-golden-sparkles-creamy-image493956148" data-dt-exact="1" hidden aria-label="반짝이는 하트 보케 핑크 배경 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w73-251223-heart-bokeh-bg.webp" alt="반짝이는 하트 보케 핑크 배경" width="560" height="560" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">반짝이는 하트 보케 핑크 배경</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="세이지 클레이 회벽 그림자 배경" data-thumb="gallery/w74-251223-sage-clay-plaster.webp" data-dt-id="493956187" data-dt-url="https://www.dreamstime.com/sage-green-terracotta-clay-plaster-wall-texture-leaf-shadow-ai-generated-abstract-square-background-handmade-clay-image493956187" data-dt-exact="1" hidden aria-label="세이지 클레이 회벽 그림자 배경 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w74-251223-sage-clay-plaster.webp" alt="세이지 클레이 회벽 그림자 배경" width="560" height="560" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">세이지 클레이 회벽 그림자 배경</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="전통 조각보 인디고 패치워크 배경" data-thumb="gallery/w75-251223-jogakbo-patchwork.webp" data-dt-id="493956251" data-dt-url="https://www.dreamstime.com/" data-dt-exact="0" hidden aria-label="전통 조각보 인디고 패치워크 배경 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w75-251223-jogakbo-patchwork.webp" alt="전통 조각보 인디고 패치워크 배경" width="560" height="560" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">전통 조각보 인디고 패치워크 배경</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt tooldi" data-title="겨울 아침 플래너와 커피 평면 구도" data-thumb="gallery/w76-january-planner-flatlay.webp" data-dt-id="493737802" data-dt-url="https://www.dreamstime.com/blank-notebook-coffee-cup-flat-lay-wooden-desk-morning-light-image493737802" data-dt-exact="1" data-tooldi-url="https://www.tooldi.com/creator/channel/MjQ3NDY0" hidden aria-label="겨울 아침 플래너와 커피 평면 구도 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w76-january-planner-flatlay.webp" alt="겨울 아침 플래너와 커피 평면 구도" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span><span class="g-badge" data-p="tooldi">툴디</span></span>
+          <span class="g-title">겨울 아침 플래너와 커피 평면 구도</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt tooldi" data-title="서리 낀 창가의 허니 레몬티" data-thumb="gallery/w77-winter-herbal-tea.webp" data-dt-id="493737823" data-dt-url="https://www.dreamstime.com/honey-lemon-tea-glass-mug-frosty-windowsill-winter-morning-light-image493737823" data-dt-exact="1" data-tooldi-url="https://www.tooldi.com/creator/channel/MjQ3NDY0" hidden aria-label="서리 낀 창가의 허니 레몬티 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w77-winter-herbal-tea.webp" alt="서리 낀 창가의 허니 레몬티" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span><span class="g-badge" data-p="tooldi">툴디</span></span>
+          <span class="g-title">서리 낀 창가의 허니 레몬티</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt tooldi" data-title="오렌지와 요거트 아침 식탁" data-thumb="gallery/w78-citrus-breakfast-flatlay.webp" data-dt-id="493737850" data-dt-url="https://www.dreamstime.com/citrus-fruit-yogurt-breakfast-flat-lay-walnuts-linen-ai-generated-photo-pink-grapefruit-orange-slices-bowl-honey-image493737850" data-dt-exact="1" data-tooldi-url="https://www.tooldi.com/creator/channel/MjQ3NDY0" hidden aria-label="오렌지와 요거트 아침 식탁 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w78-citrus-breakfast-flatlay.webp" alt="오렌지와 요거트 아침 식탁" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span><span class="g-badge" data-p="tooldi">툴디</span></span>
+          <span class="g-title">오렌지와 요거트 아침 식탁</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt tooldi" data-title="창가 햇살 홈트레이닝 용품" data-thumb="gallery/w79-home-workout-gear.webp" data-dt-id="493737887" data-dt-url="https://www.dreamstime.com/white-sneakers-home-workout-gear-wooden-floor-sunlight-image493737887" data-dt-exact="1" data-tooldi-url="https://www.tooldi.com/creator/channel/MjQ3NDY0" hidden aria-label="창가 햇살 홈트레이닝 용품 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w79-home-workout-gear.webp" alt="창가 햇살 홈트레이닝 용품" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span><span class="g-badge" data-p="tooldi">툴디</span></span>
+          <span class="g-title">창가 햇살 홈트레이닝 용품</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt tooldi" data-title="눈 내린 소나무와 붉은 열매" data-thumb="gallery/w80-snowy-pine-berries.webp" data-dt-id="493737905" data-dt-url="https://www.dreamstime.com/snowy-pine-branches-red-berries-golden-winter-morning-light-image493737905" data-dt-exact="1" data-tooldi-url="https://www.tooldi.com/creator/channel/MjQ3NDY0" hidden aria-label="눈 내린 소나무와 붉은 열매 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w80-snowy-pine-berries.webp" alt="눈 내린 소나무와 붉은 열매" width="520" height="293" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span><span class="g-badge" data-p="tooldi">툴디</span></span>
+          <span class="g-title">눈 내린 소나무와 붉은 열매</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="다크 플럼·코랄 그레인 그라데이션" data-thumb="gallery/w81-plum-ember-grain-gradient.webp" data-dt-id="493737933" data-dt-url="https://www.dreamstime.com/dark-plum-coral-glowing-grainy-gradient-abstract-background-ai-generated-abstract-background-dark-plum-wine-coral-image493737933" data-dt-exact="1" hidden aria-label="다크 플럼·코랄 그레인 그라데이션 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w81-plum-ember-grain-gradient.webp" alt="다크 플럼·코랄 그레인 그라데이션" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">다크 플럼·코랄 그레인 그라데이션</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="오커·러스트·클레이 그레인 그라데이션" data-thumb="gallery/w82-earth-ochre-rust-gradient.webp" data-dt-id="493737968" data-dt-url="https://www.dreamstime.com/ai-generated-abstract-background-warm-earth-tones-ochre-rust-clay-cream-flowing-grainy-gradient-organic-minimal-wide-image493737968" data-dt-exact="1" hidden aria-label="오커·러스트·클레이 그레인 그라데이션 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w82-earth-ochre-rust-gradient.webp" alt="오커·러스트·클레이 그레인 그라데이션" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">오커·러스트·클레이 그레인 그라데이션</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="코발트·피스타치오 웨이브 그라데이션" data-thumb="gallery/w83-cobalt-pistachio-gradient.webp" data-dt-id="493738004" data-dt-url="https://www.dreamstime.com/cobalt-blue-pistachio-green-smooth-wave-gradient-background-ai-generated-abstract-background-smooth-cobalt-blue-image493738004" data-dt-exact="1" hidden aria-label="코발트·피스타치오 웨이브 그라데이션 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w83-cobalt-pistachio-gradient.webp" alt="코발트·피스타치오 웨이브 그라데이션" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">코발트·피스타치오 웨이브 그라데이션</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt adobe" data-title="수채화 벚꽃 워시 봄 배경" data-thumb="gallery/w84-sakura-watercolor-bg.webp" data-dt-id="493738027" data-dt-url="https://www.dreamstime.com/soft-blush-pink-cherry-blossom-watercolor-wash-spring-background-image493738027" data-dt-exact="1" data-adobe-url="https://stock.adobe.com/images/soft-blush-pink-cherry-blossom-watercolor-wash-spring-background/2282830671" data-adobe-id="2282830671" hidden aria-label="수채화 벚꽃 워시 봄 배경 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w84-sakura-watercolor-bg.webp" alt="수채화 벚꽃 워시 봄 배경" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span><span class="g-badge" data-p="adobe">Adobe Stock</span></span>
+          <span class="g-title">수채화 벚꽃 워시 봄 배경</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="파스텔 프로스티드 글래스 배경" data-thumb="gallery/w85-pastel-frosted-glass.webp" data-dt-id="493738048" data-dt-url="https://www.dreamstime.com/pastel-frosted-glass-gradient-abstract-modern-ui-background-ai-generated-lavender-mint-pink-yellow-blurred-ribs-image493738048" data-dt-exact="1" hidden aria-label="파스텔 프로스티드 글래스 배경 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w85-pastel-frosted-glass.webp" alt="파스텔 프로스티드 글래스 배경" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">파스텔 프로스티드 글래스 배경</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="설날 한지 금박 구름 물결 배경" data-thumb="gallery/w86-251222-hanji-gold-bg.webp" data-dt-id="493738070" data-dt-url="https://www.dreamstime.com/ai-generated-traditional-korean-hanji-paper-texture-elegant-gold-cloud-wave-pattern-border-ivory-festive-background-image493738070" data-dt-exact="1" hidden aria-label="설날 한지 금박 구름 물결 배경 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w86-251222-hanji-gold-bg.webp" alt="설날 한지 금박 구름 물결 배경" width="560" height="560" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">설날 한지 금박 구름 물결 배경</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="청량한 아쿠아빛 물결 배경" data-thumb="gallery/w87-251222-aqua-water-bg.webp" data-dt-id="493738089" data-dt-url="https://www.dreamstime.com/ai-generated-abstract-background-luminous-aqua-blue-water-ripples-sunny-caustic-light-reflections-fresh-clean-summer-image493738089" data-dt-exact="1" hidden aria-label="청량한 아쿠아빛 물결 배경 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w87-251222-aqua-water-bg.webp" alt="청량한 아쿠아빛 물결 배경" width="560" height="560" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">청량한 아쿠아빛 물결 배경</span>
+        </button>
+        <button class="g-card" type="button" data-p="dt" data-title="부드러운 크림 실크 물결 배경" data-thumb="gallery/w88-251222-cream-silk-bg.webp" data-dt-id="493738107" data-dt-url="https://www.dreamstime.com/ai-generated-abstract-background-soft-ivory-cream-silk-waves-gentle-folds-light-minimal-elegant-warm-neutral-backdrop-image493738107" data-dt-exact="1" hidden aria-label="부드러운 크림 실크 물결 배경 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w88-251222-cream-silk-bg.webp" alt="부드러운 크림 실크 물결 배경" width="560" height="560" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">부드러운 크림 실크 물결 배경</span>
+        </button>
+        <button class="g-card" type="button" data-p="adobe" data-title="찬란한 새해 금빛 그라데이션 배경" data-thumb="gallery/w89-newyear-gold-gradient-bg.webp" data-adobe-url="https://stock.adobe.com/images/elegant-champagne-gold-and-warm-sunrise-gradient-abstract-background/2281886718" data-adobe-id="2281886718" hidden aria-label="찬란한 새해 금빛 그라데이션 배경 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w89-newyear-gold-gradient-bg.webp" alt="찬란한 새해 금빛 그라데이션 배경" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="adobe">Adobe Stock</span></span>
+          <span class="g-title">찬란한 새해 금빛 그라데이션 배경</span>
+        </button>
+      </div>
+
+      <div class="g-more-row">
+        <button class="g-more" id="g-more" type="button">더 보기 <span id="g-more-count">12 / 89</span></button>
+      </div>
+
+      <div class="g-portfolio" aria-label="사이트별 전체 보기">
+        <span class="g-portfolio-label">사이트별 전체 보기</span>
+        <a href="https://www.dreamstime.com/" target="_blank" rel="noopener noreferrer">Dreamstime <span>88</span> <span aria-hidden="true">→</span></a>
+        <a href="https://www.tooldi.com/creator/channel/MjQ3NDY0" target="_blank" rel="noopener noreferrer">툴디 <span>5</span> <span aria-hidden="true">→</span></a>
+        <a href="https://stock.adobe.com/contributor/213816004/%ED%99%94%EC%A4%91%20%EA%B9%80" target="_blank" rel="noopener noreferrer">Adobe Stock <span>2</span> <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑥ 의뢰 & 채널 -->
   <section class="section" id="services" aria-labelledby="services-title">
     <div class="wrap">
       <p class="eyebrow">의뢰 · 채널</p>
@@ -634,5 +1248,185 @@
     }
   })();
 </script>
+<!-- 스톡 갤러리 라이트박스 -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title" hidden>
+  <div class="lb-backdrop" data-close></div>
+  <div class="lb-panel" role="document">
+    <button class="lb-close" type="button" aria-label="닫기" data-close>×</button>
+    <div class="lb-media"><img id="lb-img" src="" alt="" draggable="false" oncontextmenu="return false;"></div>
+    <div class="lb-info">
+      <div class="lb-badges" id="lb-badges"></div>
+      <h3 class="lb-title" id="lb-title"></h3>
+      <p class="lb-meta" id="lb-meta"></p>
+      <div class="lb-links" id="lb-links"></div>
+      <p class="lb-note" id="lb-note">고해상도 라이선스는 각 스톡 사이트에서 구매하실 수 있습니다.</p>
+    </div>
+    <button class="lb-nav lb-prev" type="button" aria-label="이전 작품">←</button>
+    <button class="lb-nav lb-next" type="button" aria-label="다음 작품">→</button>
+  </div>
+</div>
+
+
+<script>
+  (function () {
+    var grid = document.getElementById('gallery-grid');
+    if (!grid) return;
+    var cards = Array.prototype.slice.call(grid.querySelectorAll('.g-card'));
+    var filterBtns = Array.prototype.slice.call(document.querySelectorAll('.wf-btn'));
+    var moreBtn = document.getElementById('g-more');
+    var moreCount = document.getElementById('g-more-count');
+    var countEl = document.getElementById('works-count');
+    var STEP = 12;
+    var activeFilter = 'all';
+    var shown = STEP;
+    var koreanName = { all: '전체', dt: 'Dreamstime', tooldi: '툴디', adobe: 'Adobe Stock' };
+
+    function matches(card, f) {
+      return f === 'all' || (' ' + card.dataset.p + ' ').indexOf(' ' + f + ' ') !== -1;
+    }
+    function filtered() {
+      return cards.filter(function (c) { return matches(c, activeFilter); });
+    }
+    function render() {
+      var list = filtered();
+      cards.forEach(function (c) { c.hidden = true; });
+      list.slice(0, shown).forEach(function (c) { c.hidden = false; });
+      if (moreCount) moreCount.textContent = Math.min(shown, list.length) + ' / ' + list.length;
+      if (moreBtn) {
+        if (shown >= list.length) { moreBtn.hidden = true; }
+        else { moreBtn.hidden = false; }
+      }
+      if (countEl) {
+        countEl.textContent = activeFilter === 'all'
+          ? '승인된 작품 ' + cards.length + '점'
+          : koreanName[activeFilter] + ' 승인 작품 ' + list.length + '점';
+      }
+    }
+    filterBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        activeFilter = btn.dataset.filter;
+        shown = STEP;
+        filterBtns.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+        render();
+        var top = document.getElementById('works-title');
+        if (top && window.scrollY > top.getBoundingClientRect().top + window.scrollY) {
+          top.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+    if (moreBtn) {
+      moreBtn.addEventListener('click', function () {
+        shown += STEP;
+        render();
+        var firstNew = filtered()[shown - STEP];
+        if (firstNew && firstNew.focus) { firstNew.focus({ preventScroll: true }); }
+      });
+    }
+    render();
+
+    /* ---------- lightbox ---------- */
+    var lb = document.getElementById('lightbox');
+    var lbImg = document.getElementById('lb-img');
+    var lbTitle = document.getElementById('lb-title');
+    var lbBadges = document.getElementById('lb-badges');
+    var lbMeta = document.getElementById('lb-meta');
+    var lbLinks = document.getElementById('lb-links');
+    var lbNote = document.getElementById('lb-note');
+    var lbClose = lb.querySelector('.lb-close');
+    var lbPrev = lb.querySelector('.lb-prev');
+    var lbNext = lb.querySelector('.lb-next');
+    var labelOf = { dt: 'Dreamstime', tooldi: '툴디', adobe: 'Adobe Stock' };
+    var current = null;
+    var opener = null;
+    var activeList = [];
+
+    function visList() { return cards.filter(function (c) { return !c.hidden; }); }
+
+    function addBadge(p) {
+      var s = document.createElement('span');
+      s.className = 'g-badge';
+      s.dataset.p = p;
+      s.textContent = labelOf[p] || p;
+      lbBadges.appendChild(s);
+    }
+    function addLink(href, text, alt) {
+      var a = document.createElement('a');
+      a.className = 'lb-link' + (alt ? ' is-alt' : '');
+      a.href = href;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.textContent = text;
+      lbLinks.appendChild(a);
+    }
+    function fill(card) {
+      current = card;
+      var p = card.dataset.p.split(' ');
+      lbImg.src = card.dataset.thumb;
+      lbImg.alt = card.dataset.title;
+      lbTitle.textContent = card.dataset.title;
+      lbBadges.innerHTML = '';
+      p.forEach(addBadge);
+      lbLinks.innerHTML = '';
+      var ids = [];
+      if (card.dataset.dtId) ids.push('Dreamstime #' + card.dataset.dtId);
+      if (card.dataset.adobeId) ids.push('Adobe Stock #' + card.dataset.adobeId);
+      lbMeta.textContent = 'AI 생성 이미지' + (ids.length ? ' · ' + ids.join(' · ') : '');
+      var anyExact = false, first = true;
+      if (card.dataset.dtUrl) {
+        addLink(card.dataset.dtUrl, 'Dreamstime에서 보기 →', !first);
+        first = false;
+        if (card.dataset.dtExact === '1') anyExact = true;
+      }
+      if (card.dataset.tooldiUrl) { addLink(card.dataset.tooldiUrl, '툴디에서 보기 →', !first); first = false; }
+      if (card.dataset.adobeUrl) { addLink(card.dataset.adobeUrl, 'Adobe Stock에서 보기 →', !first); first = false; }
+      if (card.dataset.dtExact === '0') {
+        lbNote.textContent = '이 작품은 승인 알림 메일에 개별 페이지 주소가 없어 Dreamstime 사이트 메인으로 연결됩니다. 고해상도 라이선스는 Dreamstime에서 구매하실 수 있습니다.';
+      } else {
+        lbNote.textContent = '고해상도 라이선스는 각 스톡 사이트에서 구매하실 수 있습니다.';
+      }
+    }
+    function openLightbox(card) {
+      opener = card;
+      activeList = visList();
+      fill(card);
+      lb.hidden = false;
+      document.documentElement.classList.add('lb-open');
+      lbClose.focus();
+    }
+    function closeLightbox() {
+      lb.hidden = true;
+      document.documentElement.classList.remove('lb-open');
+      lbImg.src = '';
+      if (opener && opener.focus) opener.focus({ preventScroll: true });
+    }
+    function step(dir) {
+      if (!activeList.length) return;
+      var idx = activeList.indexOf(current);
+      if (idx === -1) idx = 0;
+      var next = activeList[(idx + dir + activeList.length) % activeList.length];
+      fill(next);
+    }
+    cards.forEach(function (card) {
+      card.addEventListener('click', function () { openLightbox(card); });
+    });
+    lb.querySelectorAll('[data-close]').forEach(function (el) { el.addEventListener('click', closeLightbox); });
+    lbPrev.addEventListener('click', function () { step(-1); });
+    lbNext.addEventListener('click', function () { step(1); });
+    document.addEventListener('keydown', function (e) {
+      if (lb.hidden) return;
+      if (e.key === 'Escape') { e.preventDefault(); closeLightbox(); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+      else if (e.key === 'Tab') {
+        var f = Array.prototype.slice.call(lb.querySelectorAll('button, a[href]')).filter(function (el) { return el.offsetParent !== null; });
+        if (!f.length) return;
+        var i = f.indexOf(document.activeElement);
+        if (e.shiftKey && (i === 0 || i === -1)) { e.preventDefault(); f[f.length - 1].focus(); }
+        else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+      }
+    });
+  })();
+</script>
+
 </body>
 </html>
