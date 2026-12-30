@@ -187,6 +187,8 @@
   .short-ep{margin-top:14px;font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--accent)}
   .short-title{margin-top:3px;font-size:16.5px;font-weight:700;line-height:1.4;letter-spacing:-.025em}
   .short-cap{margin-top:5px;font-size:14px;line-height:1.55;color:var(--muted)}
+  .short-link{display:inline-block;margin-top:7px;font-size:13.5px;font-weight:600;color:var(--accent);border-bottom:1px solid rgba(29,78,216,.35);padding-bottom:1px;transition:border-color .15s ease}
+  .short-link:hover{border-bottom-color:var(--accent)}
 
   /* ---------- products ---------- */
   .products{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -279,6 +281,8 @@
   .wf-btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
   .wf-btn[aria-pressed="true"] span{opacity:.72}
   .works-note{margin-top:14px;font-size:13.5px;color:var(--muted);line-height:1.6}
+  .works-stats{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:13.5px;color:var(--ink-2);line-height:1.65;font-variant-numeric:tabular-nums}
+  .works-stats b{font-weight:700;color:var(--ink)}
   .gallery-grid{margin-top:22px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 18px}
   .g-card{
     display:flex;flex-direction:column;min-width:0;padding:0;border:0;background:none;
@@ -487,7 +491,7 @@
         <p class="hero-note">정책자금 · 연말정산 · 최저임금 · HWPX 서식 · 노션</p>
       </div>
       <figure class="hero-figure">
-        <img src="assets/hero-desk.jpg" width="920" height="1152" alt="창가 나무 책상 위의 노트북, 머그컵, 화분" fetchpriority="high">
+        <img src="assets/hero-armchair.jpg" width="920" height="1150" alt="아치형 창가 햇살 아래 가죽 암체어와 책, 스탠드" fetchpriority="high">
       </figure>
     </div>
   </section>
@@ -501,7 +505,7 @@
         <p class="about-lead">기획·예산·총무 일을 하며 쌓인 양식과 계산기를 꺼내 놓았습니다. 거창한 설명 없이, 바로 내려받아 쓰는 것들입니다.</p>
       </div>
       <figure class="about-figure">
-        <img src="assets/note-desk.jpg" width="1400" height="894" alt="오픈 노트와 만년필, 커피 한 잔이 놓인 나무 책상" loading="lazy">
+        <img src="assets/desk-mat-v4.jpg" width="1400" height="894" alt="햇살 드는 나무 책상 위 크림색 데스크 매트, 만년필, 커피" loading="lazy">
       </figure>
     </div>
     <div class="wrap">
@@ -520,6 +524,7 @@
         <div>
           <p class="eyebrow">쇼츠</p>
           <h2 class="h2" id="shorts-title">30초로 먼저 보기</h2>
+          <p class="section-lead">유튜브 @nscompany_kr에 쇼츠 7편을 올렸습니다. 2026-12-30 기준.</p>
         </div>
         <a class="link-arrow" href="https://www.youtube.com/@nscompany_kr" target="_blank" rel="noopener noreferrer">유튜브에서 더 보기 <span aria-hidden="true">→</span></a>
       </div>
@@ -559,6 +564,35 @@
           <p class="short-ep">EP.04</p>
           <h3 class="short-title">10만 원, 그냥 버리실 건가요</h3>
           <p class="short-cap">고향사랑기부, 12월 31일 마감.</p>
+        </article>
+
+        <article class="short">
+          <div class="short-frame">
+            <iframe src="https://www.youtube.com/embed/msgw5279UBE" title="EP.05 2027 최저임금 10,700원·주휴수당 — 진짜 월급은 이게 아닙니다" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
+          <p class="short-ep">EP.05</p>
+          <h3 class="short-title">시급 10,700원의 진실</h3>
+          <p class="short-cap">주휴수당 포함 월급, 이렇게 계산합니다.</p>
+        </article>
+
+        <article class="short">
+          <div class="short-frame">
+            <iframe src="https://www.youtube.com/embed/W2GbYXEEBtY" title="EP.06 2027 전기차 보조금 — 5,000만 원 넘으면 반토막? 세금까지 30초 정리" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
+          <p class="short-ep">EP.06</p>
+          <h3 class="short-title">전기차 보조금, 5,000만 원 넘으면 반토막?</h3>
+          <p class="short-cap">확정된 것과 예고된 것, 세금까지 30초 정리. 공개 8시간 만에 576회.</p>
+          <a class="short-link" href="https://blog.naver.com/hjkim15/224536230604" target="_blank" rel="noopener noreferrer">블로그 정리 보기 →</a>
+        </article>
+
+        <article class="short">
+          <div class="short-frame">
+            <iframe src="https://www.youtube.com/embed/TyeeZ6pQASc" title="EP.07 2027년 공휴일 달력 — 월요일 휴일 8번? 설날 나흘·추석 사흘 30초 정리" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
+          <p class="short-ep">EP.07</p>
+          <h3 class="short-title">2027년 공휴일 달력, 언제 연차 써야 길게 쉴까?</h3>
+          <p class="short-cap">설날 나흘·추석 사흘, 월요일 휴일 8번. 황금연차까지.</p>
+          <a class="short-link" href="https://blog.naver.com/hjkim15/224537011254" target="_blank" rel="noopener noreferrer">블로그 정리 보기 →</a>
         </article>
       </div>
     </div>
@@ -665,6 +699,28 @@
             <span class="item-arrow" aria-hidden="true">→</span>
           </a>
         </li>
+        <li>
+          <a class="item" href="https://www.inflearn.com/course/100-phrases-for-offi?cid=346495" target="_blank" rel="noopener noreferrer">
+            <span class="item-tag">인프런</span>
+            <span class="item-main">
+              <strong class="item-title">공문서·보고서 문장사전 100선 강의</strong>
+              <span class="item-desc">결재 한 번에 통과하는 문장 100선. AI 티 빼고 24년 실무자 말투로.</span>
+            </span>
+            <span class="item-price">오픈</span>
+            <span class="item-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a class="item" href="https://bookk.co.kr/bookStore/6b2bccfc2b612f7182544b16" target="_blank" rel="noopener noreferrer">
+            <span class="item-tag">전자책</span>
+            <span class="item-main">
+              <strong class="item-title">2027 소상공인 정책자금 사업계획서 합격 양식 + 작성법</strong>
+              <span class="item-desc">부크크 서점 입점 · ISBN 979-11-12-42563-8 · 43쪽</span>
+            </span>
+            <span class="item-price">19,000원</span>
+            <span class="item-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
       </ul>
     </div>
   </section>
@@ -680,17 +736,204 @@
         <a class="link-arrow" id="works-top-link" href="#works-links">전체 채널 보기 <span aria-hidden="true">↓</span></a>
       </div>
       <p class="section-lead">블로그와 발표 자료에 바로 쓰실 수 있는 상업용 이미지입니다. 각 사이트에서 라이선스를 받을 수 있습니다.</p>
-      <p class="works-count" id="works-count">승인된 작품 89점</p>
+      <p class="works-count" id="works-count">승인된 작품 120점</p>
 
       <div class="wf-bar" role="group" aria-label="스톡 사이트 필터">
-        <button class="wf-btn" type="button" data-filter="all" aria-pressed="true">전체 <span>89</span></button>
-        <button class="wf-btn" type="button" data-filter="dt" aria-pressed="false">Dreamstime <span>88</span></button>
+        <button class="wf-btn" type="button" data-filter="all" aria-pressed="true">전체 <span>120</span></button>
+        <button class="wf-btn" type="button" data-filter="new" aria-pressed="false">추천 <span>31</span></button>
+        <button class="wf-btn" type="button" data-filter="dt" aria-pressed="false">Dreamstime <span>119</span></button>
         <button class="wf-btn" type="button" data-filter="tooldi" aria-pressed="false">툴디 <span>5</span></button>
         <button class="wf-btn" type="button" data-filter="adobe" aria-pressed="false">Adobe Stock <span>2</span></button>
       </div>
-      <p class="works-note">승인이 확인된 작품만 담았습니다. 같은 작품이 여러 스톡 사이트에 승인되면 한 장으로 보여 드립니다.</p>
+      <p class="works-note">승인이 확인된 작품만 담았습니다. 같은 작품이 여러 스톡 사이트에 승인되면 한 장으로 보여 드립니다. <b>추천</b> 탭에는 2026-12-30 새로 승인된 제미나이 프로 실사 31장을 먼저 모았습니다.</p>
+      <p class="works-stats">2026-12-30 기준 누적 승인 — <b>Dreamstime 154승 · 1반 (승인율 99.4%)</b> · <b>툴디 39승</b> · <b>Adobe Stock 2승</b> = 전 채널 스톡 <b>195장</b> (미리캔버스 요소 12승 별도)</p>
 
       <div class="gallery-grid" id="gallery-grid">
+        <button class="g-card" type="button" data-p="dt" data-new="1" data-title="아치 창가 가죽 암체어" data-thumb="gallery/w90-gp30-19-arched-window-leather-armchair.webp" data-dt-id="495287693" data-dt-url="https://www.dreamstime.com/" data-dt-exact="0" aria-label="아치 창가 가죽 암체어 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w90-gp30-19-arched-window-leather-armchair.webp" alt="아치 창가 가죽 암체어" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">아치 창가 가죽 암체어</span>
+        </button>
+
+        <button class="g-card" type="button" data-p="dt" data-new="1" data-title="창가 책상, 만년필과 커피" data-thumb="gallery/w91-gp30-05-desk-mat-fountain-pen-coffee.webp" data-dt-id="495286515" data-dt-url="https://www.dreamstime.com/ai-generated-photo-wooden-office-desk-featuring-white-coffee-cup-pen-light-colored-pad-small-metal-block-image495286515" data-dt-exact="1" aria-label="창가 책상, 만년필과 커피 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w91-gp30-05-desk-mat-fountain-pen-coffee.webp" alt="창가 책상, 만년필과 커피" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">창가 책상, 만년필과 커피</span>
+        </button>
+
+        <button class="g-card" type="button" data-p="dt" data-new="1" data-title="눈 쌓인 한옥 지붕 원경" data-thumb="gallery/w92-gp30-04b-hanok-snowy-eaves-wide-view.webp" data-dt-id="495286452" data-dt-url="https://www.dreamstime.com/ai-generated-photo-traditional-korean-hanok-tiled-roofs-covered-snow-icicles-wooden-eaves-pillar-distant-image495286452" data-dt-exact="1" aria-label="눈 쌓인 한옥 지붕 원경 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w92-gp30-04b-hanok-snowy-eaves-wide-view.webp" alt="눈 쌓인 한옥 지붕 원경" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">눈 쌓인 한옥 지붕 원경</span>
+        </button>
+
+        <button class="g-card" type="button" data-p="dt" data-new="1" data-title="새벽 물안개 호수와 부두" data-thumb="gallery/w93-gp30-28-lake-mist-wooden-pier-dawn.webp" data-dt-id="495288402" data-dt-url="https://www.dreamstime.com/" data-dt-exact="0" aria-label="새벽 물안개 호수와 부두 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w93-gp30-28-lake-mist-wooden-pier-dawn.webp" alt="새벽 물안개 호수와 부두" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">새벽 물안개 호수와 부두</span>
+        </button>
+
+        <button class="g-card" type="button" data-p="dt" data-new="1" data-title="보자기로 포장한 선물 상자" data-thumb="gallery/w94-gp30-01-bogagi-gift-boxes-linen.webp" data-dt-id="495286065" data-dt-url="https://www.dreamstime.com/fabric-wrapped-boxes-textured-stone-surface-traditional-knot-ai-generated-photo-three-gift-decorative-resting-beige-image495286065" data-dt-exact="1" aria-label="보자기로 포장한 선물 상자 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w94-gp30-01-bogagi-gift-boxes-linen.webp" alt="보자기로 포장한 선물 상자" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">보자기로 포장한 선물 상자</span>
+        </button>
+
+        <button class="g-card" type="button" data-p="dt" data-new="1" data-title="곶감과 한지 편지" data-thumb="gallery/w95-gp30-02-hanji-newyear-card-persimmon.webp" data-dt-id="495286176" data-dt-url="https://www.dreamstime.com/ai-generated-photo-stack-textured-white-paper-tied-red-string-next-to-small-dish-dried-persimmons-pine-twig-image495286176" data-dt-exact="1" aria-label="곶감과 한지 편지 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w95-gp30-02-hanji-newyear-card-persimmon.webp" alt="곶감과 한지 편지" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">곶감과 한지 편지</span>
+        </button>
+
+        <button class="g-card" type="button" data-p="dt" data-new="1" data-title="베이지 린넨 침실" data-thumb="gallery/w96-gp30-29-linen-bed-travertine-headboard.webp" data-dt-id="495288443" data-dt-url="https://www.dreamstime.com/" data-dt-exact="0" aria-label="베이지 린넨 침실 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w96-gp30-29-linen-bed-travertine-headboard.webp" alt="베이지 린넨 침실" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">베이지 린넨 침실</span>
+        </button>
+
+        <button class="g-card" type="button" data-p="dt" data-new="1" data-title="햇살 드는 코워킹 라운지" data-thumb="gallery/w97-gp30-10-coworking-lounge-window-sofa.webp" data-dt-id="495286822" data-dt-url="https://www.dreamstime.com/ai-generated-photo-modern-bright-lounge-interior-featuring-comfortable-beige-armchairs-modular-sofa-round-stone-coffee-table-image495286822" data-dt-exact="1" aria-label="햇살 드는 코워킹 라운지 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w97-gp30-10-coworking-lounge-window-sofa.webp" alt="햇살 드는 코워킹 라운지" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">햇살 드는 코워킹 라운지</span>
+        </button>
+
+        <button class="g-card" type="button" data-p="dt" data-new="1" data-title="핸드드립 커피와 원두" data-thumb="gallery/w98-gp30-21-handdrip-coffee-server-cup-beans.webp" data-dt-id="495287811" data-dt-url="https://www.dreamstime.com/" data-dt-exact="0" aria-label="핸드드립 커피와 원두 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w98-gp30-21-handdrip-coffee-server-cup-beans.webp" alt="핸드드립 커피와 원두" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">핸드드립 커피와 원두</span>
+        </button>
+
+        <button class="g-card" type="button" data-p="dt" data-new="1" data-title="봄 목련과 유리 온실" data-thumb="gallery/w99-gp30-30-magnolia-glass-greenhouse-spring.webp" data-dt-id="495288475" data-dt-url="https://www.dreamstime.com/" data-dt-exact="0" aria-label="봄 목련과 유리 온실 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w99-gp30-30-magnolia-glass-greenhouse-spring.webp" alt="봄 목련과 유리 온실" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">봄 목련과 유리 온실</span>
+        </button>
+
+        <button class="g-card" type="button" data-p="dt" data-new="1" data-title="유리 저금통과 황동 동전" data-thumb="gallery/w100-gp30-08-glass-savings-jar-brass-coins.webp" data-dt-id="495286712" data-dt-url="https://www.dreamstime.com/ai-generated-photo-clear-glass-jar-filled-golden-coins-alongside-several-neat-stacks-white-marble-surface-copy-space-image495286712" data-dt-exact="1" aria-label="유리 저금통과 황동 동전 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w100-gp30-08-glass-savings-jar-brass-coins.webp" alt="유리 저금통과 황동 동전" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">유리 저금통과 황동 동전</span>
+        </button>
+
+        <button class="g-card" type="button" data-p="dt" data-new="1" data-title="햇살 드는 화이트 복도" data-thumb="gallery/w101-gp30-26-white-hallway-herringbone-floor.webp" data-dt-id="495288319" data-dt-url="https://www.dreamstime.com/" data-dt-exact="0" aria-label="햇살 드는 화이트 복도 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w101-gp30-26-white-hallway-herringbone-floor.webp" alt="햇살 드는 화이트 복도" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">햇살 드는 화이트 복도</span>
+        </button>
+
+        <button class="g-card" type="button" data-p="dt" data-new="1" data-title="유자차와 전통 찻잔" data-thumb="gallery/w102-gp30-03-traditional-tea-cup-citron.webp" data-dt-id="495286227" data-dt-url="https://www.dreamstime.com/hot-citrus-tea-green-cup-fresh-lemons-honey-ai-generated-photo-hot-citrus-tea-green-ceramic-cup-steam-image495286227" data-dt-exact="1" aria-label="유자차와 전통 찻잔 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w102-gp30-03-traditional-tea-cup-citron.webp" alt="유자차와 전통 찻잔" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">유자차와 전통 찻잔</span>
+        </button>
+
+        <button class="g-card" type="button" data-p="dt" data-new="1" data-title="야경이 보이는 유리벽 회의실" data-thumb="gallery/w103-gp30-06-glass-conference-room-night.webp" data-dt-id="495286576" data-dt-url="https://www.dreamstime.com/ai-generated-photo-modern-conference-room-large-wooden-table-comfortable-chairs-featuring-floor-to-ceiling-windows-image495286576" data-dt-exact="1" aria-label="야경이 보이는 유리벽 회의실 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w103-gp30-06-glass-conference-room-night.webp" alt="야경이 보이는 유리벽 회의실" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">야경이 보이는 유리벽 회의실</span>
+        </button>
+
+        <button class="g-card" type="button" data-p="dt" data-new="1" data-title="재택근무 데스크 셋업" data-thumb="gallery/w104-gp30-07-home-office-desktop-setup.webp" data-dt-id="495286643" data-dt-url="https://www.dreamstime.com/ai-generated-photo-computer-monitor-standing-wooden-desk-white-keyboard-gray-mat-small-potted-plant-image495286643" data-dt-exact="1" aria-label="재택근무 데스크 셋업 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w104-gp30-07-home-office-desktop-setup.webp" alt="재택근무 데스크 셋업" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">재택근무 데스크 셋업</span>
+        </button>
+
+        <button class="g-card" type="button" data-p="dt" data-new="1" data-title="물류센터 컨베이어와 택배 상자" data-thumb="gallery/w105-gp30-09-warehouse-conveyor-cardboard-boxes.webp" data-dt-id="495286776" data-dt-url="https://www.dreamstime.com/large-modern-distribution-warehouse-conveyor-belt-boxes-ai-generated-photo-large-modern-distribution-center-image495286776" data-dt-exact="1" aria-label="물류센터 컨베이어와 택배 상자 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w105-gp30-09-warehouse-conveyor-cardboard-boxes.webp" alt="물류센터 컨베이어와 택배 상자" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">물류센터 컨베이어와 택배 상자</span>
+        </button>
+
+        <button class="g-card" type="button" data-p="dt" data-new="1" data-title="수직 수경재배 스마트팜" data-thumb="gallery/w106-gp30-11-vertical-hydroponic-smart-farm.webp" data-dt-id="495286913" data-dt-url="https://www.dreamstime.com/" data-dt-exact="0" aria-label="수직 수경재배 스마트팜 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w106-gp30-11-vertical-hydroponic-smart-farm.webp" alt="수직 수경재배 스마트팜" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">수직 수경재배 스마트팜</span>
+        </button>
+
+        <button class="g-card" type="button" data-p="dt" data-new="1" data-title="안개 낀 바다의 해상 풍력발전기" data-thumb="gallery/w107-gp30-12-offshore-wind-turbines-fog.webp" data-dt-id="495287010" data-dt-url="https://www.dreamstime.com/" data-dt-exact="0" aria-label="안개 낀 바다의 해상 풍력발전기 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w107-gp30-12-offshore-wind-turbines-fog.webp" alt="안개 낀 바다의 해상 풍력발전기" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">안개 낀 바다의 해상 풍력발전기</span>
+        </button>
+
+        <button class="g-card" type="button" data-p="dt" data-new="1" data-title="지중해 파란 문과 부겐빌레아" data-thumb="gallery/w108-gp30-27-mediterranean-blue-door-bougainvillea.webp" data-dt-id="495288342" data-dt-url="https://www.dreamstime.com/" data-dt-exact="0" aria-label="지중해 파란 문과 부겐빌레아 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w108-gp30-27-mediterranean-blue-door-bougainvillea.webp" alt="지중해 파란 문과 부겐빌레아" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">지중해 파란 문과 부겐빌레아</span>
+        </button>
+
+        <button class="g-card" type="button" data-p="dt" data-new="1" data-title="눈 쌓인 한옥 처마 디테일" data-thumb="gallery/w109-gp30-04a-hanok-snowy-eave-corner-detail.webp" data-dt-id="495286283" data-dt-url="https://www.dreamstime.com/ai-generated-photo-corner-traditional-korean-hanok-tiled-roof-eave-covered-snow-small-icicles-against-clear-image495286283" data-dt-exact="1" aria-label="눈 쌓인 한옥 처마 디테일 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w109-gp30-04a-hanok-snowy-eave-corner-detail.webp" alt="눈 쌓인 한옥 처마 디테일" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">눈 쌓인 한옥 처마 디테일</span>
+        </button>
+
+        <button class="g-card" type="button" data-p="dt" data-new="1" data-title="도심 자전거 거치대" data-thumb="gallery/w110-gp30-13-urban-bicycle-parking-rack.webp" data-dt-id="495287093" data-dt-url="https://www.dreamstime.com/" data-dt-exact="0" aria-label="도심 자전거 거치대 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w110-gp30-13-urban-bicycle-parking-rack.webp" alt="도심 자전거 거치대" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">도심 자전거 거치대</span>
+        </button>
+
+        <button class="g-card" type="button" data-p="dt" data-new="1" data-title="햇살 드는 대나무 숲" data-thumb="gallery/w111-gp30-14-bamboo-forest-sunlight.webp" data-dt-id="495287188" data-dt-url="https://www.dreamstime.com/" data-dt-exact="0" aria-label="햇살 드는 대나무 숲 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w111-gp30-14-bamboo-forest-sunlight.webp" alt="햇살 드는 대나무 숲" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">햇살 드는 대나무 숲</span>
+        </button>
+
+        <button class="g-card" type="button" data-p="dt" data-new="1" data-title="레몬 마들렌과 리넨 냅킨" data-thumb="gallery/w112-gp30-22-lemon-madeleines-linen-napkin.webp" data-dt-id="495287867" data-dt-url="https://www.dreamstime.com/" data-dt-exact="0" aria-label="레몬 마들렌과 리넨 냅킨 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w112-gp30-22-lemon-madeleines-linen-napkin.webp" alt="레몬 마들렌과 리넨 냅킨" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">레몬 마들렌과 리넨 냅킨</span>
+        </button>
+
+        <button class="g-card" type="button" data-p="dt" data-new="1" data-title="아이스 말차 라떼와 차선" data-thumb="gallery/w113-gp30-23-iced-matcha-latte-bamboo-whisk.webp" data-dt-id="495287919" data-dt-url="https://www.dreamstime.com/" data-dt-exact="0" aria-label="아이스 말차 라떼와 차선 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w113-gp30-23-iced-matcha-latte-bamboo-whisk.webp" alt="아이스 말차 라떼와 차선" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">아이스 말차 라떼와 차선</span>
+        </button>
+
+        <button class="g-card" type="button" data-p="dt" data-new="1" data-title="리코타 무화과 사워도우 토스트" data-thumb="gallery/w114-gp30-24-ricotta-fig-sourdough-toast.webp" data-dt-id="495287968" data-dt-url="https://www.dreamstime.com/" data-dt-exact="0" aria-label="리코타 무화과 사워도우 토스트 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w114-gp30-24-ricotta-fig-sourdough-toast.webp" alt="리코타 무화과 사워도우 토스트" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">리코타 무화과 사워도우 토스트</span>
+        </button>
+
+        <button class="g-card" type="button" data-p="dt" data-new="1" data-title="대리석 위 시트러스 단면" data-thumb="gallery/w115-gp30-25-citrus-slices-marble-surface.webp" data-dt-id="495288029" data-dt-url="https://www.dreamstime.com/" data-dt-exact="0" aria-label="대리석 위 시트러스 단면 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w115-gp30-25-citrus-slices-marble-surface.webp" alt="대리석 위 시트러스 단면" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">대리석 위 시트러스 단면</span>
+        </button>
+
+        <button class="g-card" type="button" data-p="dt" data-new="1" data-title="아보카도 샐러드 볼" data-thumb="gallery/w116-gp30-18-avocado-salad-olive-oil-bowl.webp" data-dt-id="495287617" data-dt-url="https://www.dreamstime.com/" data-dt-exact="0" aria-label="아보카도 샐러드 볼 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w116-gp30-18-avocado-salad-olive-oil-bowl.webp" alt="아보카도 샐러드 볼" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">아보카도 샐러드 볼</span>
+        </button>
+
+        <button class="g-card" type="button" data-p="dt" data-new="1" data-title="스파 타월과 현무암 스톤" data-thumb="gallery/w117-gp30-17-spa-towels-basalt-stones.webp" data-dt-id="495287474" data-dt-url="https://www.dreamstime.com/" data-dt-exact="0" aria-label="스파 타월과 현무암 스톤 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w117-gp30-17-spa-towels-basalt-stones.webp" alt="스파 타월과 현무암 스톤" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">스파 타월과 현무암 스톤</span>
+        </button>
+
+        <button class="g-card" type="button" data-p="dt" data-new="1" data-title="요가 매트와 코르크 블록" data-thumb="gallery/w118-gp30-16-yoga-mat-cork-block-sunlight.webp" data-dt-id="495287404" data-dt-url="https://www.dreamstime.com/" data-dt-exact="0" aria-label="요가 매트와 코르크 블록 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w118-gp30-16-yoga-mat-cork-block-sunlight.webp" alt="요가 매트와 코르크 블록" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">요가 매트와 코르크 블록</span>
+        </button>
+
+        <button class="g-card" type="button" data-p="dt" data-new="1" data-title="침대 협탁의 유리 물병" data-thumb="gallery/w119-gp30-20-bedside-carafe-glass-linen.webp" data-dt-id="495287765" data-dt-url="https://www.dreamstime.com/" data-dt-exact="0" aria-label="침대 협탁의 유리 물병 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w119-gp30-20-bedside-carafe-glass-linen.webp" alt="침대 협탁의 유리 물병" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">침대 협탁의 유리 물병</span>
+        </button>
+
+        <button class="g-card" type="button" data-p="dt" data-new="1" data-title="알루미늄 방열판 매크로" data-thumb="gallery/w120-gp30-15-aluminum-heatsink-macro.webp" data-dt-id="495287303" data-dt-url="https://www.dreamstime.com/" data-dt-exact="0" aria-label="알루미늄 방열판 매크로 — 크게 보기">
+          <span class="g-thumb"><img src="gallery/w120-gp30-15-aluminum-heatsink-macro.webp" alt="알루미늄 방열판 매크로" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
+          <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
+          <span class="g-title">알루미늄 방열판 매크로</span>
+        </button>
         <button class="g-card" type="button" data-p="dt" data-title="여행 캐리어와 소품 짐싸기" data-thumb="gallery/w01-gp27-01-vintage-travel-bag.webp" data-dt-id="494699277" data-dt-url="https://www.dreamstime.com/open-suitcase-rolled-clothes-straw-hat-camera-bed-image494699277" data-dt-exact="1" aria-label="여행 캐리어와 소품 짐싸기 — 크게 보기">
           <span class="g-thumb"><img src="gallery/w01-gp27-01-vintage-travel-bag.webp" alt="여행 캐리어와 소품 짐싸기" width="560" height="315" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;"></span>
           <span class="g-badges"><span class="g-badge" data-p="dt">Dreamstime</span></span>
@@ -1139,13 +1382,13 @@
       </div>
 
       <div class="g-more-row">
-        <button class="g-more" id="g-more" type="button">더 보기 <span id="g-more-count">12 / 89</span></button>
+        <button class="g-more" id="g-more" type="button">더 보기 <span id="g-more-count">12 / 120</span></button>
       </div>
 
       <div class="g-portfolio" id="works-links" aria-label="사이트별 전체 보기">
         <span class="g-portfolio-label">사이트별 전체 보기</span>
-        <a href="https://www.dreamstime.com/" target="_blank" rel="noopener noreferrer">Dreamstime <span>88</span> <span aria-hidden="true">→</span></a>
-        <a href="https://www.tooldi.com/creator/channel/MjQ3NDY0" target="_blank" rel="noopener noreferrer">툴디 <span>5</span> <span aria-hidden="true">→</span></a>
+        <a href="https://www.dreamstime.com/" target="_blank" rel="noopener noreferrer">Dreamstime <span>154</span> <span aria-hidden="true">→</span></a>
+        <a href="https://www.tooldi.com/creator/channel/MjQ3NDY0" target="_blank" rel="noopener noreferrer">툴디 <span>39</span> <span aria-hidden="true">→</span></a>
         <a href="https://stock.adobe.com/contributor/213816004/NS%20COMPANY" target="_blank" rel="noopener noreferrer">Adobe Stock <span>2</span> <span aria-hidden="true">→</span></a>
       </div>
     </div>
@@ -1280,10 +1523,11 @@
     var STEP = 12;
     var activeFilter = 'all';
     var shown = STEP;
-    var koreanName = { all: '전체', dt: 'Dreamstime', tooldi: '툴디', adobe: 'Adobe Stock' };
+    var koreanName = { all: '전체', new: '추천', dt: 'Dreamstime', tooldi: '툴디', adobe: 'Adobe Stock' };
     var topLink = document.getElementById('works-top-link');
     var topLinkMap = {
       all: { text: '전체 채널 보기', arrow: '↓', href: '#works-links', blank: false },
+      new: { text: '신규 실사 더 보기', arrow: '→', href: 'https://www.dreamstime.com/', blank: true },
       dt: { text: 'Dreamstime에서 보기', arrow: '→', href: 'https://www.dreamstime.com/', blank: true },
       tooldi: { text: '툴디 채널에서 보기', arrow: '→', href: 'https://www.tooldi.com/creator/channel/MjQ3NDY0', blank: true },
       adobe: { text: 'Adobe Stock에서 보기', arrow: '→', href: 'https://stock.adobe.com/contributor/213816004/NS%20COMPANY', blank: true }
@@ -1307,6 +1551,7 @@
     }
 
     function matches(card, f) {
+      if (f === 'new') return card.dataset.new === '1';
       return f === 'all' || (' ' + card.dataset.p + ' ').indexOf(' ' + f + ' ') !== -1;
     }
     function filtered() {
@@ -1324,7 +1569,9 @@
       if (countEl) {
         countEl.textContent = activeFilter === 'all'
           ? '승인된 작품 ' + cards.length + '점'
-          : koreanName[activeFilter] + ' 승인 작품 ' + list.length + '점';
+          : activeFilter === 'new'
+            ? '2026-12-30 신규 추천 ' + list.length + '점'
+            : koreanName[activeFilter] + ' 승인 작품 ' + list.length + '점';
       }
       syncTopLink();
     }
